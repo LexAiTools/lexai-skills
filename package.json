@@ -1,0 +1,11 @@
+{
+  "name": "lexai-skills",
+  "private": true,
+  "description": "Katalog skilli (procedur dla AI) do aplikacji LexAi",
+  "license": "CC-BY-4.0",
+  "scripts": {
+    "test": "node --test scripts/lib.test.mjs",
+    "sprawdz": "node scripts/katalog.mjs --sprawdz",
+    "katalog": "node scripts/katalog.mjs"
+  }
+}

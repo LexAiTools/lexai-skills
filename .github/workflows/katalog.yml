@@ -1,0 +1,78 @@
+name: Katalog
+
+# Kontrola skilli przy każdej zmianie. Po zmianie na main – publikacja katalogu na gałęzi „katalog”,
+# z której czytają strona lexai.tools/skills/ i aplikacja LexAi. Plik, który nie przejdzie kontroli, nie jest publikowany.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: katalog-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  kontrola:
+    name: kontrola
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testy skryptów
+        run: node --test scripts/lib.test.mjs
+      - name: Kontrola skilli i budowa katalogu
+        run: node scripts/katalog.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: katalog
+          path: dist/
+          retention-days: 7
+
+  publikacja:
+    name: publikacja
+    needs: kontrola
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: katalog
+          path: dist
+      - name: Zapis na gałęzi „katalog”
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          zdalne="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          if git clone --quiet --depth 1 --branch katalog "$zdalne" out 2>/dev/null; then
+            find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          else
+            mkdir out
+            git -C out init --quiet --initial-branch katalog
+            git -C out remote add origin "$zdalne"
+          fi
+          cp -R dist/. out/
+          cd out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Katalog bez zmian."
+          else
+            git commit --quiet -m "Katalog z ${COMMIT}"
+            git push --quiet origin katalog
+            echo "Opublikowano katalog."
+          fi
