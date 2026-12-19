@@ -1,0 +1,229 @@
+{
+  "schemat": 1,
+  "nazwa": "LexAi Skills",
+  "zrodlo": "https://github.com/LexAiTools/lexai-skills",
+  "strona": "https://lexai.tools/skills/",
+  "licencja": {
+    "nazwa": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.pl"
+  },
+  "grupy": [
+    {
+      "id": "A",
+      "nazwa": "Atak na materiał dowodowy"
+    },
+    {
+      "id": "B",
+      "nazwa": "Narracja procesowa"
+    },
+    {
+      "id": "C",
+      "nazwa": "Świadkowie i przesłuchania"
+    },
+    {
+      "id": "D",
+      "nazwa": "Konstrukcja prawna i procedura"
+    }
+  ],
+  "pakiety": [
+    {
+      "id": "first-strike",
+      "nazwa": "First Strike",
+      "opis": "Pierwszy pakiet strategiczny: sześć manewrów, od których warto zacząć pracę nad sprawą.",
+      "skille": [
+        "contradiction-hunt",
+        "evidence-attack",
+        "argument-reversal",
+        "mens-rea-attack",
+        "cross-examination",
+        "devils-advocate"
+      ]
+    }
+  ],
+  "skille": [
+    {
+      "id": "evidence-attack",
+      "tytul": "Atak na dowody",
+      "nazwa": "Evidence Attack",
+      "grupa": "A",
+      "zadanie": "Znajdowanie słabości dowodów przeciwnika.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "contradiction-hunt",
+      "tytul": "Wykrywanie sprzeczności",
+      "nazwa": "Contradiction Hunt",
+      "grupa": "A",
+      "zadanie": "Wykrywanie sprzeczności między dokumentami, świadkami i faktami.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "evidence-reversal",
+      "tytul": "Odwrócenie dowodów",
+      "nazwa": "Evidence Reversal",
+      "grupa": "A",
+      "zadanie": "Wykorzystywanie dowodów oskarżenia na korzyść obrony.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "missing-evidence",
+      "tytul": "Brakujące dowody",
+      "nazwa": "Missing Evidence",
+      "grupa": "A",
+      "zadanie": "Znajdowanie brakujących dowodów i luk w łańcuchu dowodowym.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "source-reliability",
+      "tytul": "Wiarygodność źródeł",
+      "nazwa": "Source Reliability",
+      "grupa": "A",
+      "zadanie": "Badanie wiarygodności źródeł informacji.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "evidence-contamination",
+      "tytul": "Skażenie dowodów",
+      "nazwa": "Evidence Contamination",
+      "grupa": "A",
+      "zadanie": "Badanie zależności między dowodami i potencjalnego przenoszenia błędnych założeń.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "alternative-narrative",
+      "tytul": "Alternatywna wersja zdarzeń",
+      "nazwa": "Alternative Narrative",
+      "grupa": "B",
+      "zadanie": "Budowanie alternatywnej wersji wydarzeń zgodnej z materiałem.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "argument-reversal",
+      "tytul": "Odwrócenie argumentacji",
+      "nazwa": "Argument Reversal",
+      "grupa": "B",
+      "zadanie": "Odwracanie argumentacji przeciwnika.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "narrative-fracture",
+      "tytul": "Rozbicie narracji",
+      "nazwa": "Narrative Fracture",
+      "grupa": "B",
+      "zadanie": "Rozbijanie spójnej narracji oskarżenia na nieudowodnione elementy.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "causality-break",
+      "tytul": "Błędy przyczynowości",
+      "nazwa": "Causality Break",
+      "grupa": "B",
+      "zadanie": "Wykrywanie błędów w przypisywaniu przyczynowości.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "assumption-exposure",
+      "tytul": "Ujawnienie założeń",
+      "nazwa": "Assumption Exposure",
+      "grupa": "B",
+      "zadanie": "Ujawnianie założeń przedstawianych jako fakty.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "devils-advocate",
+      "tytul": "Adwokat diabła",
+      "nazwa": "Devil's Advocate",
+      "grupa": "B",
+      "zadanie": "Budowanie najmocniejszej możliwej argumentacji przeciwnika.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "witness-profile",
+      "tytul": "Profil świadka",
+      "nazwa": "Witness Profile",
+      "grupa": "C",
+      "zadanie": "Analiza wiedzy, interesów i wiarygodności świadka.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "testimony-crosscheck",
+      "tytul": "Porównanie zeznań",
+      "nazwa": "Testimony Crosscheck",
+      "grupa": "C",
+      "zadanie": "Porównywanie wszystkich wypowiedzi świadka.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "cross-examination",
+      "tytul": "Plan przesłuchania",
+      "nazwa": "Cross-Examination",
+      "grupa": "C",
+      "zadanie": "Budowanie drzewa pytań i możliwych odpowiedzi.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "witness-confrontation",
+      "tytul": "Konfrontacja świadka",
+      "nazwa": "Witness Confrontation",
+      "grupa": "C",
+      "zadanie": "Przygotowanie konfrontacji ze sprzecznościami.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "knowledge-boundary",
+      "tytul": "Granice wiedzy świadka",
+      "nazwa": "Knowledge Boundary",
+      "grupa": "C",
+      "zadanie": "Ustalenie, co świadek wie osobiście, a co zna z relacji innych.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "element-breakdown",
+      "tytul": "Rozkład znamion",
+      "nazwa": "Element Breakdown",
+      "grupa": "D",
+      "zadanie": "Rozkład znamion przestępstwa i przypisanych zachowań.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "mens-rea-attack",
+      "tytul": "Strona podmiotowa",
+      "nazwa": "Mens Rea Attack",
+      "grupa": "D",
+      "zadanie": "Analiza świadomości, zamiaru i innych elementów strony podmiotowej.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "individual-liability",
+      "tytul": "Indywidualizacja odpowiedzialności",
+      "nazwa": "Individual Liability",
+      "grupa": "D",
+      "zadanie": "Indywidualizacja odpowiedzialności każdego oskarżonego.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "procedural-attack",
+      "tytul": "Uchybienia procesowe",
+      "nazwa": "Procedural Attack",
+      "grupa": "D",
+      "zadanie": "Wykrywanie uchybień procesowych.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "qualification-challenge",
+      "tytul": "Kwalifikacja prawna",
+      "nazwa": "Qualification Challenge",
+      "grupa": "D",
+      "zadanie": "Weryfikacja kwalifikacji prawnej czynu.",
+      "status": "wkrotce"
+    },
+    {
+      "id": "appeal-opportunities",
+      "tytul": "Podstawy odwoławcze",
+      "nazwa": "Appeal Opportunities",
+      "grupa": "D",
+      "zadanie": "Poszukiwanie podstaw i argumentów odwoławczych.",
+      "status": "wkrotce"
+    }
+  ]
+}
