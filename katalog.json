@@ -47,7 +47,13 @@
       "nazwa": "Evidence Attack",
       "grupa": "A",
       "zadanie": "Znajdowanie słabości dowodów przeciwnika.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/evidence-attack.md",
+      "sha256": "1da5ea498f2d4d50cb1e33363c4eb597656386a5f6c3473ad2ef7af0aff07b4c",
+      "rozmiar": 23574,
+      "kiedy": "Znajduje i ocenia słabości dowodów strony przeciwnej - pochodzenie, legalność, autentyczność, wiarygodność źródła, spójność, zakres dowodu wobec tezy oraz relacje w grafie sprawy, na których opiera się wnioskowanie przeciwnika. Użyj, gdy użytkownik prosi o \"atak na dowody\", \"słabości dowodów\", \"evidence attack\", \"podważ dowód X\", \"co jest nie tak z dowodami oskarżenia/powoda\".",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-19"
     },
     {
       "id": "contradiction-hunt",
@@ -55,7 +61,13 @@
       "nazwa": "Contradiction Hunt",
       "grupa": "A",
       "zadanie": "Wykrywanie sprzeczności między dokumentami, świadkami i faktami.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/contradiction-hunt.md",
+      "sha256": "4cb25f5bc9523e52f72273e2c03f0682aac3c5aa0479799207596b844a411ac5",
+      "rozmiar": 33115,
+      "kiedy": "Wykrywa, weryfikuje i ocenia sprzeczności między dokumentami, świadkami, wyjaśnieniami, opiniami, danymi cyfrowymi i twierdzeniami stron, odsiewa sprzeczności pozorne i przekłada sprzeczności rzeczywiste na manewr procesowy. Użyj, gdy użytkownik prosi o \"sprzeczności\", \"rozbieżności w zeznaniach\", \"contradiction hunt\", \"porównaj zeznania\", \"czy świadek zmieniał wersję\", \"co się nie zgadza w aktach\".",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-19"
     },
     {
       "id": "evidence-reversal",
@@ -63,7 +75,13 @@
       "nazwa": "Evidence Reversal",
       "grupa": "A",
       "zadanie": "Wykorzystywanie dowodów oskarżenia na korzyść obrony.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/evidence-reversal.md",
+      "sha256": "3cb44932e84bf892c966f11263404e509b73919b34ded0807a947faca7979799",
+      "rozmiar": 32860,
+      "kiedy": "Wykorzystuje dowody oskarżenia (lub strony przeciwnej) na korzyść obrony - czyta każdy dowód w całości, rozbija go na zdania atomowe, wykrywa fragmenty pominięte przez przeciwnika, testuje ten sam fakt wobec hipotezy oskarżenia i hipotezy obrony, liczy koszt przyjęcia dowodu i dobiera manewr procesowy. Użyj, gdy użytkownik prosi o \"odwrócenie dowodów\", \"evidence reversal\", \"co w dowodach oskarżenia działa na naszą korzyść\", \"jak wykorzystać dowód X dla obrony\", \"co pominęła prokuratura\".",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-19"
     },
     {
       "id": "missing-evidence",
@@ -71,7 +89,13 @@
       "nazwa": "Missing Evidence",
       "grupa": "A",
       "zadanie": "Znajdowanie brakujących dowodów i luk w łańcuchu dowodowym.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/missing-evidence.md",
+      "sha256": "f8f4e256170f6c8895e8b894e763b49f272bb52033d00b6f623401ae9cbb1e0a",
+      "rozmiar": 35274,
+      "kiedy": "Znajduje brakujące dowody i luki w łańcuchu dowodowym - buduje model śladów, które musiałyby istnieć, gdyby twierdzenie było prawdziwe, sprawdza ich obecność w aktach i grafie, klasyfikuje przyczynę braku, wykrywa przerwy w ciągłości łańcucha (czas, przechowanie, przyczynowość, znamiona) i rozstrzyga, czy lukę wykorzystać, czy wypełnić. Użyj, gdy użytkownik prosi o \"brakujące dowody\", \"luki w materiale dowodowym\", \"missing evidence\", \"czego brakuje w aktach\", \"dziury w łańcuchu dowodowym\", \"co nie zostało udowodnione\", \"audyt kompletności dowodów\".",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-19"
     },
     {
       "id": "source-reliability",
@@ -79,7 +103,13 @@
       "nazwa": "Source Reliability",
       "grupa": "A",
       "zadanie": "Badanie wiarygodności źródeł informacji.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/source-reliability.md",
+      "sha256": "2279189c7fdf44675704e72acbb876f28d840f2774eab1dd5c03b641f4728ab2",
+      "rozmiar": 34291,
+      "kiedy": "Bada wiarygodność źródeł informacji w sprawie - osobno ocenia rzetelność źródła i wiarygodność samej informacji, odtwarza łańcuch pochodzenia każdej informacji do źródła pierwotnego, wykrywa pozorne potwierdzenia (kilka dowodów z jednego źródła), skażenie relacji i zależności między źródłami. Działa w trybie ATAK (źródła przeciwnika) i AUDYT (własne źródła przed ich powołaniem). Użyj, gdy użytkownik prosi o „wiarygodność źródeł\", „source reliability\", „czy temu świadkowi/dokumentowi można wierzyć\", „skąd ta informacja pochodzi\", „czy te dowody są niezależne\", „ocena pomówienia\", „ocena informatora / notatki / świadka ze słyszenia\".",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-19"
     },
     {
       "id": "evidence-contamination",
@@ -87,7 +117,13 @@
       "nazwa": "Evidence Contamination",
       "grupa": "A",
       "zadanie": "Badanie zależności między dowodami i potencjalnego przenoszenia błędnych założeń.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/evidence-contamination.md",
+      "sha256": "863b1b3dbda639cbb5e9765ed4b51f4202c7554b3de73b04e45ca99219cab539",
+      "rozmiar": 39148,
+      "kiedy": "Bada zależności między dowodami i wykrywa, czy błędne, nielegalne, sugestywne lub nieweryfikowane założenie z jednego dowodu przeniosło się na kolejne dowody, opinie, analizy i wnioski. Mierzy rzeczywistą niezależność dowodów, wykrywa pozorne potwierdzenia (wspólne źródło, potwierdzenie w kółko) i „pranie wniosków” (relacja Inferred, która z czasem zaczęła występować jako Direct). Użyj, gdy użytkownik prosi o „skażenie dowodów”, „evidence contamination”, „czy dowody są niezależne”, „owoce zatrutego drzewa”, „skąd biegły / świadek to wiedział”, „czy wszystko nie wynika z jednej notatki”.",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-19"
     },
     {
       "id": "alternative-narrative",
@@ -95,7 +131,13 @@
       "nazwa": "Alternative Narrative",
       "grupa": "B",
       "zadanie": "Budowanie alternatywnej wersji wydarzeń zgodnej z materiałem.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/alternative-narrative.md",
+      "sha256": "7bd234796af0629695f95bd77f99d50758fd8fbca224ed6eb66b57c0bbef8c92",
+      "rozmiar": 41432,
+      "kiedy": "Buduje alternatywną wersję zdarzeń zgodną z całym materiałem sprawy - wyznacza fakty kotwiczne, które każda wersja musi wyjaśnić, rozkłada narrację przeciwnika na ogniwa i znajduje jej szwy (ogniwa Inferred, Missing, Unverified), generuje warianty alternatywne, testuje je macierzą pokrycia kotwic, bilansem założeń, testem falsyfikacji i zgodnością z linią obrony, a następnie wybiera tryb przedstawienia (pozytywny, hipotetyczny, częściowy) i plan dowodowy. Użyj, gdy użytkownik prosi o \"alternatywną wersję zdarzeń\", \"alternative narrative\", \"wersję obrony\", \"jak to mogło przebiegać inaczej\", \"hipotezę alternatywną\", \"czy oskarżenie wykluczyło inną wersję\".",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-19"
     },
     {
       "id": "argument-reversal",
@@ -103,7 +145,13 @@
       "nazwa": "Argument Reversal",
       "grupa": "B",
       "zadanie": "Odwracanie argumentacji przeciwnika.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/argument-reversal.md",
+      "sha256": "f59d8b23b1f100b679a43b356bf19ecefdb5742ca79a907f025f16342681faad",
+      "rozmiar": 37893,
+      "kiedy": "Odwraca argumentację strony przeciwnej - rekonstruuje każde twierdzenie przeciwnika jako łańcuch przesłanek, reguł wnioskowania i dowodów, mapuje go na graf sprawy, znajduje najsłabsze ogniwo (relacje Inferred, ukryte przesłanki, brakujące ogniwa), buduje konkurencyjną interpretację tych samych faktów, testuje ją kontrargumentem i ocenia wartość procesową. Użyj, gdy użytkownik prosi o \"odwrócenie argumentacji\", \"argument reversal\", \"jak odwrócić tezę oskarżenia\", \"co w rozumowaniu prokuratora działa na naszą korzyść\", \"rozbij argumentację przeciwnika\", \"alternatywna wersja zdarzeń\".",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-19"
     },
     {
       "id": "narrative-fracture",
@@ -111,7 +159,13 @@
       "nazwa": "Narrative Fracture",
       "grupa": "B",
       "zadanie": "Rozbijanie spójnej narracji oskarżenia na nieudowodnione elementy.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/narrative-fracture.md",
+      "sha256": "c080de954739769a502dc20b415b82eb4d0e93ba81859c0b04d86be73d282a14",
+      "rozmiar": 37390,
+      "kiedy": "Rozbija spójną narrację oskarżenia (lub pozwu, uzasadnienia wyroku) na pojedyncze ogniwa, sprawdza, które z nich mają oparcie w dowodach, a które trzyma tylko spoiwo narracyjne, wskazuje ogniwa nośne bez pokrycia i buduje narrację alternatywną zgodną z tym samym szkieletem dowodowym. Użyj, gdy użytkownik prosi o \"rozbicie narracji\", \"narrative fracture\", \"rozłóż akt oskarżenia na elementy\", \"co w tej historii jest udowodnione, a co dopowiedziane\", \"gdzie prokurator łata luki\", \"proces poszlakowy\", \"czy łańcuch poszlak się trzyma\".",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-19"
     },
     {
       "id": "causality-break",
@@ -119,7 +173,13 @@
       "nazwa": "Causality Break",
       "grupa": "B",
       "zadanie": "Wykrywanie błędów w przypisywaniu przyczynowości.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/causality-break.md",
+      "sha256": "67f12da0e4e662ce53ccc36f804ef6f0a5b855df9e494124cde0850a81418595",
+      "rozmiar": 40469,
+      "kiedy": "Wykrywa błędy w przypisywaniu przyczynowości - rozkłada twierdzenie „X spowodował Y\" na łańcuch przyczynowy w grafie, testuje każde ogniwo (kolejność czasowa, warunek konieczny, mechanizm, przyczyny alternatywne, zdarzenia przerywające, adekwatność, zakres normy, zachowanie alternatywne zgodne z prawem) i wskazuje najsłabsze ogniwo jako cel manewru procesowego. Użyj, gdy użytkownik prosi o „związek przyczynowy\", „causality break\", „czy to on spowodował szkodę\", „przerwanie łańcucha przyczynowego\", „inne przyczyny skutku\", „biegły przyjął związek przyczynowy\", „post hoc\", „korelacja a przyczynowość\".",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-19"
     },
     {
       "id": "assumption-exposure",
@@ -127,7 +187,13 @@
       "nazwa": "Assumption Exposure",
       "grupa": "B",
       "zadanie": "Ujawnianie założeń przedstawianych jako fakty.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/assumption-exposure.md",
+      "sha256": "b327dccf05703d9fccb2a410758d567ecb80af73af2933a2e456ee095cf37550",
+      "rozmiar": 42155,
+      "kiedy": "Ujawnia założenia przedstawiane jako fakty w twierdzeniach przeciwnika, opiniach biegłych, notatkach i uzasadnieniach - rekonstruuje łańcuch wnioskowania, odsłania przesłanki ukryte, śledzi ich pochodzenie i „awans\" w kolejnych dokumentach, ocenia, które założenia są nośne, i przekłada je na żądanie dowodu albo zarzut. Użyj, gdy użytkownik prosi o „ujawnienie założeń\", „assumption exposure\", „co tu jest przyjęte bez dowodu\", „na czym opiera się ten wniosek\", „musiał wiedzieć - skąd to wiadomo\", „rozbierz akt oskarżenia na przesłanki\", „sprawdź uzasadnienie pod kątem domniemań\".",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-19"
     },
     {
       "id": "devils-advocate",
@@ -135,7 +201,13 @@
       "nazwa": "Devil's Advocate",
       "grupa": "B",
       "zadanie": "Budowanie najmocniejszej możliwej argumentacji przeciwnika.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/devils-advocate.md",
+      "sha256": "cae3618f56d955520af17a63ca63e8b5712d43494b83b8480c21075fbb70b49d",
+      "rozmiar": 39266,
+      "kiedy": "Buduje najmocniejszą możliwą argumentację strony przeciwnej wobec własnej linii (obrony lub pełnomocnika) - przyjmuje rolę przeciwnika, mapuje znamiona lub przesłanki, które przeciwnik musi wykazać, składa jego najlepszą narrację z istniejącego materiału, testuje, które luki w jego sprawie da się naprawić, atakuje tezy i dowody własnej strony, szkicuje niekorzystne uzasadnienie wyroku i dobiera manewry wyprzedzające. Użyj, gdy użytkownik prosi o \"adwokata diabła\", \"devil's advocate\", \"steelman przeciwnika\", \"jak by to zaatakowała prokuratura\", \"najmocniejsza wersja oskarżenia\", \"gdzie nasza linia jest najsłabsza\", \"red team naszej obrony\".",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-19"
     },
     {
       "id": "witness-profile",
