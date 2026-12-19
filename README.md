@@ -10,7 +10,9 @@ Lista skilli z opisami i przyciskiem pobierania: **[lexai.tools/skills](https://
 
 ## Jak użyć skilla w LexAi
 
-1. Pobierz plik `.md` ze strony [lexai.tools/skills](https://lexai.tools/skills/) albo z folderu [`skills/`](skills/).
+1. Pobierz plik `.md` ze strony [lexai.tools/skills](https://lexai.tools/skills/) albo z folderu
+   [`skills/` na gałęzi `katalog`](https://github.com/LexAiTools/lexai-skills/tree/katalog/skills) – tam są pliki w postaci,
+   którą rozpoznaje aplikacja.
 2. Skopiuj go do folderu `wiedza/skills` w folderze, w którym jest zainstalowany LexAi.
 3. Otwórz w LexAi **Baza wiedzy → Procedury kancelarii (Skill)** – skill jest na liście i można go tam przeczytać oraz zmienić.
 4. Otwórz skill i kliknij **Użyj w Asystencie**, wybierz sprawę i dopisz, czego ma dotyczyć analiza. W innych zadaniach
@@ -82,19 +84,39 @@ wywnioskowane, zawsze stoi osobno, a każdy wniosek musi dać się prześledzić
 
 1. Skopiuj [`skills/_SZABLON.md`](skills/_SZABLON.md) do `skills/<id>.md`. Nazwa pliku to `id` tematu z
    [`tematy.json`](tematy.json), np. `evidence-attack.md`.
-2. Wypełnij sekcje: **Cel**, **Materiał wejściowy**, **Procedura**, **Wynik**, **Ograniczenia**.
+2. Wypełnij sekcje: **Cel**, **Materiał wejściowy**, **Procedura**, **Wynik**, **Ograniczenia**. Sekcje mogą być
+   numerowane („## 7. Procedura”).
 3. Wyślij zmianę jako pull request do gałęzi `main`. Kontrola uruchamia się sama.
 4. Po scaleniu katalog publikuje się automatycznie na gałęzi `katalog` – zwykle w ciągu kilku minut.
 
 Nowy temat spoza listy: dopisz go najpierw do `tematy.json` (id, tytuł, nazwa angielska, grupa, zadanie).
 
+### Plik z nagłówkiem `---`
+
+Plik może też zaczynać się nagłówkiem z polami `name`, `description` i `version`:
+
+```
+---
+name: evidence-attack
+description: Znajduje i ocenia słabości dowodów strony przeciwnej. Użyj, gdy…
+version: 1.0
+---
+
+# SKILL: EVIDENCE ATTACK (Atak na dowody)
+```
+
+Przy publikacji katalog sam zamienia go na postać dla aplikacji: tytuł z nawiasu staje się `# Skill: Atak na dowody`,
+`description` – polem „Kiedy używać”, a `version` – numerem wersji. Treść pod tytułem zostaje bez zmian. Pole `name`
+musi być takie samo jak nazwa pliku.
+
 ### Co sprawdza kontrola
 
-- pierwsza linia `# Skill: <tytuł>` i pole `> **Kiedy używać:** …`,
-- sekcje `## Cel`, `## Procedura`, `## Wynik` (zalecane także `## Materiał wejściowy` i `## Ograniczenia`),
+- pierwsza linia `# Skill: <tytuł>` i pole `> **Kiedy używać:** …` (albo nagłówek `---` opisany wyżej),
+- sekcje `## Cel`, `## Procedura` i `## Wynik` albo `## Kontrakt wyjściowy`; zalecane także `## Materiał wejściowy`
+  albo `## Wejście` oraz `## Ograniczenia` albo `## Błędy zakazane`,
 - brak zdań, które próbują znieść zasady LexAi, ujawnić dane chronione albo wysłać cokolwiek poza aplikację,
 - brak znaczników HTML i numerów wyglądających jak PESEL,
-- rozmiar do 40 000 bajtów, kodowanie UTF-8.
+- rozmiar do 64 000 bajtów, kodowanie UTF-8.
 
 Plik, który nie przejdzie kontroli, nie trafia do katalogu.
 
@@ -113,7 +135,7 @@ Opublikowany katalog jest na gałęzi [`katalog`](https://github.com/LexAiTools/
   zadanie, status (`dostepny` albo `wkrotce`), a dla gotowych także ścieżka pliku, skrót SHA-256, rozmiar i data zmiany,
 - `https://raw.githubusercontent.com/LexAiTools/lexai-skills/katalog/skills/<id>.md` – plik skilla.
 
-Skrót SHA-256 liczony jest z pliku w postaci opublikowanej (UTF-8 bez BOM, końce linii LF).
+Skrót SHA-256 liczony jest z pliku w postaci opublikowanej (UTF-8 bez BOM, końce linii LF, bez nagłówka `---`).
 
 ## Bezpieczeństwo
 
