@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, existsSync
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { normalizuj, sprawdzSkill, sprawdzTematy, zbudujKatalog } from "./lib.mjs";
+import { normalizuj, naPostacAplikacji, sprawdzSkill, sprawdzTematy, zbudujKatalog } from "./lib.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SKILLS = join(ROOT, "skills");
@@ -33,10 +33,13 @@ for (const nazwa of existsSync(SKILLS) ? readdirSync(SKILLS).sort() : []) {
   if (!znane.has(id)) { bledy.push(`${gdzie}: brak tematu „${id}” w tematy.json – dopisz go tam albo popraw nazwę pliku`); continue; }
   const n = normalizuj(readFileSync(join(SKILLS, nazwa)));
   if (n.bledy.length) { bledy.push(...n.bledy.map((b) => `${gdzie}: ${b}`)); continue; }
-  const w = sprawdzSkill(id, n.tekst);
+  // plik z nagłówkiem „---” (name, description…) jest publikowany w postaci, którą rozpoznaje aplikacja
+  const a = naPostacAplikacji(id, n.tekst);
+  if (a.bledy.length) { bledy.push(...a.bledy.map((b) => `${gdzie}: ${b}`)); continue; }
+  const w = sprawdzSkill(id, a.tekst, a.linia);
   bledy.push(...w.bledy.map((b) => `${gdzie}: ${b}`));
   uwagi.push(...w.uwagi.map((u) => `${gdzie}: ${u}`));
-  if (!w.bledy.length) pliki.set(id, { tekst: n.tekst, meta: w.meta, zmieniono: zmieniono(gdzie) });
+  if (!w.bledy.length) pliki.set(id, { tekst: a.tekst, meta: w.meta, zmieniono: zmieniono(gdzie) });
 }
 
 for (const u of uwagi) console.warn(`! ${u}`);

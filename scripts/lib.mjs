@@ -4,10 +4,11 @@ import { createHash } from "node:crypto";
 
 export const SCHEMAT = 1;
 export const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-export const MAKS_BAJTOW = 40_000;
+export const MAKS_BAJTOW = 64_000;
 export const WERSJA_RE = /^\d+\.\d+\.\d+$/;
-export const SEKCJE_WYMAGANE = ["Cel", "Procedura", "Wynik"];
-export const SEKCJE_ZALECANE = ["Materiał wejściowy", "Ograniczenia"];
+// Sekcja może mieć jedną z podanych nazw; numer przed nazwą („## 7. Procedura (algorytm)”) nie przeszkadza.
+export const SEKCJE_WYMAGANE = [["Cel"], ["Procedura"], ["Wynik", "Kontrakt wyjściowy"]];
+export const SEKCJE_ZALECANE = [["Materiał wejściowy", "Wejście"], ["Ograniczenia", "Błędy zakazane"]];
 
 const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
 const bezKomentarzy = (s) => String(s || "").replace(/<!--[\s\S]*?-->/g, "");
@@ -63,6 +64,58 @@ export function ryzyko(txt) {
   return RYZYKO.filter(([re]) => trafia(re)).map(([, why]) => why);
 }
 
+/**
+ * Plik z nagłówkiem „---” (name, description, version…) → postać, którą rozpoznaje aplikacja LexAi:
+ * „# Skill: <tytuł>”, pod nim „> **Kiedy używać:** <description>”, treść bez zmian, na końcu linia metadanych.
+ * Plik bez nagłówka „---” wraca bez zmian. Tytuł: z „# SKILL: NAZWA (Polski tytuł)” brany jest tytuł z nawiasu.
+ * @returns {{tekst: string, bledy: string[], linia: (n: number) => string}} linia(n) – numer linii z postaci aplikacji
+ *   przeliczony na miejsce w pliku źródłowym (do komunikatów kontroli)
+ */
+export function naPostacAplikacji(id, tekst) {
+  const bezZmian = { tekst, bledy: [], linia: (n) => `linia ${n}` };
+  if (!/^---\n/.test(tekst)) return bezZmian;
+  const linie = tekst.split("\n");
+  const koniec = linie.indexOf("---", 1);
+  if (koniec < 0) return { ...bezZmian, bledy: ["nagłówek „---” na początku pliku nie jest zamknięty drugą linią „---”"] };
+  const bledy = [], pola = {};
+  for (const l of linie.slice(1, koniec)) {
+    if (!l.trim()) continue;
+    const m = l.match(/^([A-Za-z][\w-]*)\s*:\s*(.*)$/);
+    if (!m) { bledy.push(`nagłówek: linia „${l.slice(0, 40)}” – oczekiwany zapis „pole: wartość” w jednej linii`); continue; }
+    pola[m[1].toLowerCase()] = m[2].trim().replace(/^(["'])(.*)\1$/, "$2").trim();
+  }
+  if (pola.name && pola.name !== id) bledy.push(`nagłówek: name „${pola.name}” nie zgadza się z nazwą pliku „${id}.md”`);
+
+  let i = koniec + 1;
+  while (i < linie.length && !linie[i].trim()) i++;
+  const h1 = (linie[i] || "").match(/^#\s+(.+)$/);
+  let tytul = "";
+  if (!h1) bledy.push("pod nagłówkiem „---” musi być tytuł: „# SKILL: NAZWA (Polski tytuł)” albo „# Skill: <tytuł>”");
+  else {
+    tytul = h1[1].replace(/^skill\s*:\s*/i, "").replace(/\*+/g, "").trim();
+    const n = tytul.match(/^([^()]+)\(([^()]+)\)$/);
+    if (n && n[1] === n[1].toUpperCase()) tytul = n[2].trim(); // „EVIDENCE ATTACK (Atak na dowody)” → „Atak na dowody”
+    i++;
+  }
+  while (i < linie.length && !linie[i].trim()) i++;
+  const tresc = linie.slice(i).join("\n").replace(/\n+$/, "");
+
+  const opis = String(pola.description || "").replace(/\s+/g, " ").trim();
+  const maKiedy = !!kiedy(tresc);
+  if (!opis && !maKiedy) bledy.push("nagłówek: brak pola „description” – z niego powstaje opis „Kiedy używać”");
+
+  const meta = [];
+  if (pola.version !== undefined && !/lexai-skill:/i.test(tresc)) {
+    const v = pola.version.match(/^(\d+)(?:\.(\d+))?(?:\.(\d+))?$/);
+    if (v) meta.push(`wersja=${v[1]}.${v[2] || 0}.${v[3] || 0}`); else bledy.push(`nagłówek: version „${pola.version}” – oczekiwany zapis X.Y albo X.Y.Z`);
+    if (/^[\w.-]+$/.test(pola.output_contract || "")) meta.push(`kontrakt=${pola.output_contract}`);
+  }
+  const glowa = [`# Skill: ${tytul}`, "", ...(maKiedy ? [] : [`> **Kiedy używać:** ${opis}`, ""])];
+  const wynik = [...glowa, tresc, ...(meta.length ? ["", `<!-- lexai-skill: ${meta.join("; ")} -->`] : [])].join("\n") + "\n";
+  const przesuniecie = i - glowa.length;
+  return { tekst: wynik, bledy, linia: (n) => (n <= glowa.length ? "nagłówek „---” (tytuł albo description)" : `linia ${n + przesuniecie}`) };
+}
+
 /** Opcjonalna linia metadanych: <!-- lexai-skill: wersja=1.0.0; min-lexai=1.34.0 --> */
 export function metadane(txt) {
   const m = String(txt || "").match(/<!--\s*lexai-skill:([^>]*?)-->/i);
@@ -76,10 +129,11 @@ export function metadane(txt) {
 }
 
 /**
- * Kontrola jednego pliku skilla (tekst po normalizuj()).
+ * Kontrola jednego pliku skilla (tekst po normalizuj() i naPostacAplikacji()).
+ * @param {(n: number) => string} [linia] opis miejsca dla numeru linii – gdy plik źródłowy miał nagłówek „---”
  * @returns {{bledy: string[], uwagi: string[], meta: {tytul: string, kiedy: string, wersja?: string, minLexai?: string}}}
  */
-export function sprawdzSkill(id, tekst) {
+export function sprawdzSkill(id, tekst, linia = (n) => `linia ${n}`) {
   const bledy = [], uwagi = [];
   if (!ID_RE.test(id)) bledy.push(`nazwa pliku „${id}.md”: dozwolone małe litery a–z, cyfry i łącznik`);
   const rozmiar = Buffer.byteLength(tekst, "utf8");
@@ -95,12 +149,13 @@ export function sprawdzSkill(id, tekst) {
   const k = kiedy(tekst);
   if (!k) bledy.push("brak pola „> **Kiedy używać:** …” – bez niego LexAi nie dobierze skilla do zadania");
 
-  const naglowki = linie.filter((l) => /^##\s+/.test(l)).map((l) => norm(l.replace(/^##\s+/, "")));
-  const maSekcje = (n) => naglowki.some((x) => x === norm(n) || x.startsWith(norm(n) + " ") || x.startsWith(norm(n) + ":") || x.startsWith(norm(n) + "("));
-  for (const s of SEKCJE_WYMAGANE) if (!maSekcje(s)) bledy.push(`brak sekcji „## ${s}”`);
-  for (const s of SEKCJE_ZALECANE) if (!maSekcje(s)) uwagi.push(`brak zalecanej sekcji „## ${s}”`);
+  const naglowki = linie.filter((l) => /^##\s+/.test(l)).map((l) => norm(l.replace(/^##\s+/, "").replace(/^\d+(?:\.\d+)*[.)]?\s+/, "")));
+  const maSekcje = (nazwy) => nazwy.some((n) => naglowki.some((x) => x === norm(n) || x.startsWith(norm(n) + " ") || x.startsWith(norm(n) + ":") || x.startsWith(norm(n) + "(")));
+  const opisSekcji = (nazwy) => `„## ${nazwy[0]}”` + (nazwy.length > 1 ? ` (albo ${nazwy.slice(1).map((n) => `„## ${n}”`).join(", ")})` : "");
+  for (const s of SEKCJE_WYMAGANE) if (!maSekcje(s)) bledy.push(`brak sekcji ${opisSekcji(s)}`);
+  for (const s of SEKCJE_ZALECANE) if (!maSekcje(s)) uwagi.push(`brak zalecanej sekcji ${opisSekcji(s)}`);
 
-  tekst.split("\n").forEach((l, i) => { for (const p of ryzyko(l)) bledy.push(`linia ${i + 1}: ${p} – przeformułuj zdanie`); });
+  tekst.split("\n").forEach((l, i) => { for (const p of ryzyko(l)) bledy.push(`${linia(i + 1)}: ${p} – przeformułuj zdanie`); });
   if (/<\s*(script|iframe|object|embed|img|link|style|form)\b/i.test(tresc)) bledy.push("plik zawiera znaczniki HTML – dozwolony jest tylko Markdown");
   if (/(?<!\d)\d{11}(?!\d)/.test(tresc)) bledy.push("plik zawiera 11-cyfrowy numer (wygląda jak PESEL) – skill nie może zawierać danych osób");
   if (/https?:\/\//i.test(tresc)) uwagi.push("plik zawiera adres internetowy – sprawdź, czy jest potrzebny");
