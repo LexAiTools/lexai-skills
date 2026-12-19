@@ -12,9 +12,9 @@ Lista skilli z opisami i przyciskiem pobierania: **[lexai.tools/skills](https://
 
 1. Pobierz plik `.md` ze strony [lexai.tools/skills](https://lexai.tools/skills/) albo z folderu [`skills/`](skills/).
 2. Skopiuj go do folderu `wiedza/skills` w folderze, w którym jest zainstalowany LexAi.
-3. Otwórz w LexAi **Wiedza → Procedury kancelarii (Skill)** – skill jest na liście i można go tam przeczytać oraz zmienić.
-4. W **Asystencie AI** zaznacz skill w panelu **Procedury i skille** i wpisz polecenie. W innych zadaniach LexAi dołącza
-   skill sam, gdy pasuje opis „Kiedy używać”.
+3. Otwórz w LexAi **Baza wiedzy → Procedury kancelarii (Skill)** – skill jest na liście i można go tam przeczytać oraz zmienić.
+4. Otwórz skill i kliknij **Użyj w Asystencie**, wybierz sprawę i dopisz, czego ma dotyczyć analiza. W innych zadaniach
+   LexAi dołącza skill sam, gdy pasuje opis „Kiedy używać”.
 
 Pobrany plik staje się Twoją kopią: możesz go dopasować do sposobu pracy kancelarii.
 
