@@ -287,9 +287,10 @@
       "zadanie": "Ustalenie, co świadek wie osobiście, a co zna z relacji innych.",
       "status": "dostepny",
       "plik": "skills/knowledge-boundary.md",
-      "sha256": "11faab829026e15b2672ecfa507a22b3a39f19c169362da3a6ae8617662a167a",
-      "rozmiar": 15988,
+      "sha256": "dd5d6127aa3e393be8d4b0b49f2ab2fe612ef5d1f5d4bf9219760982880463a2",
+      "rozmiar": 16437,
       "kiedy": "gdy prawnik wskaże w poleceniu manewr „Granice wiedzy świadka” (knowledge boundary)",
+      "opis": "Ustala, co świadek wie osobiście (z własnej percepcji), a co zna z relacji innych osób, z dokumentów, z domysłu lub z wiedzy nabytej po zdarzeniu. Dla każdego twierdzenia wyznacza granicę wiedzy świadka, wskazuje, gdzie świadek ją przekracza, i jak obrona może to wykorzystać (ograniczenie wartości dowodowej, pytania na rozprawie, wniosek dowodowy). Nie ocenia, czy świadek mówi prawdę, tylko skąd mógł to wiedzieć.",
       "zmieniono": "2026-12-20"
     },
     {
@@ -328,9 +329,10 @@
       "zadanie": "Indywidualizacja odpowiedzialności każdego oskarżonego.",
       "status": "dostepny",
       "plik": "skills/individual-liability.md",
-      "sha256": "5e19485d19f4cdb1e6c28dbba1e25b068210cf90169a57bbf6d545a7ca6a125b",
-      "rozmiar": 13525,
+      "sha256": "e7d678395dc8ced859426cf3fd117f328d333e98e38296060e21082ea90194d2",
+      "rozmiar": 13939,
       "kiedy": "gdy prawnik wskaże w poleceniu manewr „Indywidualizacja odpowiedzialności” (individual liability)",
+      "opis": "Rozdziela odpowiedzialność karną każdego oskarżonego od odpowiedzialności pozostałych - zarzut zbiorowy rozkłada na odrębne zarzuty wobec poszczególnych osób co do osobistego zachowania, formy zjawiskowej, strony podmiotowej i okoliczności osobistych. Dla każdego dowodu ustala, do kogo konkretnie się odnosi i czy przypisanie go danej osobie jest udokumentowane, czy tylko wywnioskowane.",
       "zmieniono": "2026-12-20"
     },
     {

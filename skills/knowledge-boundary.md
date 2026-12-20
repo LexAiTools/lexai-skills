@@ -2,6 +2,8 @@
 
 > **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Granice wiedzy świadka” (knowledge boundary)
 
+**Opis:** Ustala, co świadek wie osobiście (z własnej percepcji), a co zna z relacji innych osób, z dokumentów, z domysłu lub z wiedzy nabytej po zdarzeniu. Dla każdego twierdzenia wyznacza granicę wiedzy świadka, wskazuje, gdzie świadek ją przekracza, i jak obrona może to wykorzystać (ograniczenie wartości dowodowej, pytania na rozprawie, wniosek dowodowy). Nie ocenia, czy świadek mówi prawdę, tylko skąd mógł to wiedzieć.
+
 ## Cel
 
 Ustalić, co świadek wie **osobiście** (z własnej percepcji), a co zna **z relacji innych osób, z dokumentów, z domysłu lub z wiedzy nabytej po zdarzeniu**. Skill wyznacza dla każdego twierdzenia świadka granicę jego wiedzy i wskazuje, gdzie świadek tę granicę przekracza, oraz jak obrona może to wykorzystać (ograniczenie wartości dowodowej, pytania na rozprawie, wniosek dowodowy).

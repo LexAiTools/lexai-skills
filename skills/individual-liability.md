@@ -2,6 +2,8 @@
 
 > **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Indywidualizacja odpowiedzialności” (individual liability)
 
+**Opis:** Rozdziela odpowiedzialność karną każdego oskarżonego od odpowiedzialności pozostałych - zarzut zbiorowy rozkłada na odrębne zarzuty wobec poszczególnych osób co do osobistego zachowania, formy zjawiskowej, strony podmiotowej i okoliczności osobistych. Dla każdego dowodu ustala, do kogo konkretnie się odnosi i czy przypisanie go danej osobie jest udokumentowane, czy tylko wywnioskowane.
+
 ## 1. Cel
 
 Rozdzielić odpowiedzialność karną każdego oskarżonego od odpowiedzialności pozostałych. Skill ma wykazać, że zarzut zbiorowy ("oskarżeni zrobili…") rozpada się na odrębne zarzuty wobec poszczególnych osób, z których każdy musi być udowodniony osobno, co do:
