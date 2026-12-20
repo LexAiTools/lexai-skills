@@ -105,15 +105,27 @@ version: 1.0
 # SKILL: EVIDENCE ATTACK (Atak na dowody)
 ```
 
-Przy publikacji katalog sam zamienia go na postać dla aplikacji: tytuł z nawiasu staje się `# Skill: Atak na dowody`,
-`description` – polem „Kiedy używać”, a `version` – numerem wersji. Treść pod tytułem zostaje bez zmian. Pole `name`
-musi być takie samo jak nazwa pliku.
+Przy publikacji katalog sam zamienia go na postać dla aplikacji:
+
+- tytuł z nawiasu i nazwa pliku dają `# Skill: Atak na dowody (evidence-attack)` – po tej nazwie odwołują się do skilla
+  inne skille,
+- pole „Kiedy używać” to jedno krótkie zdanie: `gdy prawnik wskaże w poleceniu manewr „Atak na dowody” (evidence attack)`;
+  własne brzmienie podaje pole `when_to_use` w nagłówku,
+- `description` trafia pod spód jako `**Opis:** …` (i do katalogu – na kartę na stronie),
+- `version` staje się numerem wersji; treść pod tytułem zostaje bez zmian.
+
+Pole `name` musi być takie samo jak nazwa pliku.
+
+„Kiedy używać” ma być wąskie. LexAi sam dołącza skill do zadań poza Asystentem, gdy słowa tego pola pasują do zadania,
+a przecinki i spójniki dzielą pole na osobne hasła. Lista haseł po przecinkach („dowody, opinie, analizy”) dołączałaby
+skill do każdego zadania, w którym padnie jedno z tych słów.
 
 ### Co sprawdza kontrola
 
 - pierwsza linia `# Skill: <tytuł>` i pole `> **Kiedy używać:** …` (albo nagłówek `---` opisany wyżej),
 - sekcje `## Cel`, `## Procedura` i `## Wynik` albo `## Kontrakt wyjściowy`; zalecane także `## Materiał wejściowy`
   albo `## Wejście` oraz `## Ograniczenia` albo `## Błędy zakazane`,
+- „Kiedy używać” bez haseł z jednego słowa (uwaga, nie błąd),
 - brak zdań, które próbują znieść zasady LexAi, ujawnić dane chronione albo wysłać cokolwiek poza aplikację,
 - brak znaczników HTML i numerów wyglądających jak PESEL,
 - rozmiar do 64 000 bajtów, kodowanie UTF-8.

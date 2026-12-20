@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { normalizuj, naPostacAplikacji, sha256, kiedy, ryzyko, metadane, sprawdzSkill, sprawdzTematy, zbudujKatalog, MAKS_BAJTOW } from "./lib.mjs";
+import { normalizuj, naPostacAplikacji, jednoslowne, sha256, kiedy, ryzyko, metadane, sprawdzSkill, sprawdzTematy, zbudujKatalog, MAKS_BAJTOW } from "./lib.mjs";
 
 const DOBRY = `# Skill: Przykład
 
@@ -146,10 +146,11 @@ Raport.
 Nie zgaduj.
 `;
 
-test("plik z nagłówkiem „---”: tytuł z nawiasu, description jako „Kiedy używać”, wersja, treść bez zmian", () => {
+test("plik z nagłówkiem „---”: tytuł z nawiasu i id, krótkie „Kiedy używać”, description jako opis, wersja, treść bez zmian", () => {
   const a = naPostacAplikacji("przyklad", Z_NAGLOWKIEM);
   assert.deepEqual(a.bledy, []);
-  assert.ok(a.tekst.startsWith("# Skill: Kontrola przykładu\n\n> **Kiedy używać:** Sprawdza przykład. Użyj, gdy użytkownik prosi o \"przykład\".\n\n## 1. Cel\n"));
+  assert.ok(a.tekst.startsWith("# Skill: Kontrola przykładu (przyklad)\n\n> **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Kontrola przykładu” (przyklad)\n\n**Opis:** Sprawdza przykład. Użyj, gdy użytkownik prosi o \"przykład\".\n\n## 1. Cel\n"), a.tekst.slice(0, 300));
+  assert.equal(a.opis, "Sprawdza przykład. Użyj, gdy użytkownik prosi o \"przykład\".");
   assert.ok(a.tekst.endsWith("Nie zgaduj.\n\n<!-- lexai-skill: wersja=1.0.0; kontrakt=lex-skill-contract-v1 -->\n"));
   assert.ok(!a.tekst.includes("name: przyklad"));
   const tresc = Z_NAGLOWKIEM.slice(Z_NAGLOWKIEM.indexOf("## 1. Cel"));
@@ -157,7 +158,8 @@ test("plik z nagłówkiem „---”: tytuł z nawiasu, description jako „Kiedy
   const w = sprawdzSkill("przyklad", a.tekst, a.linia);
   assert.deepEqual(w.bledy, []);
   assert.deepEqual(w.uwagi, []);
-  assert.equal(w.meta.tytul, "Kontrola przykładu");
+  assert.equal(w.meta.tytul, "Kontrola przykładu (przyklad)");
+  assert.equal(w.meta.kiedy, "gdy prawnik wskaże w poleceniu manewr „Kontrola przykładu” (przyklad)");
   assert.equal(w.meta.wersja, "1.0.0");
 });
 
@@ -177,10 +179,28 @@ test("plik z nagłówkiem „---”: błędy nagłówka; plik bez nagłówka wra
   assert.ok(naPostacAplikacji("x", "---\nname: x\ndescription: opis\n---\n\nTreść bez tytułu.\n").bledy.some((b) => b.includes("musi być tytuł")));
   assert.equal(naPostacAplikacji("przyklad", DOBRY).tekst, DOBRY);
   // tytuł bez nazwy wielkimi literami zostaje w całości
-  assert.ok(naPostacAplikacji("x", "---\ndescription: opis\n---\n\n# Skill: Atak na dowody (wersja skrócona)\n\nTreść.\n").tekst.startsWith("# Skill: Atak na dowody (wersja skrócona)\n"));
+  assert.ok(naPostacAplikacji("x", "---\ndescription: opis\n---\n\n# Skill: Atak na dowody (wersja skrócona)\n\nTreść.\n").tekst.startsWith("# Skill: Atak na dowody (wersja skrócona) (x)\n"));
+  // id już w tytule – bez powtórzenia; własne pole when_to_use zamiast zdania z tytułem
+  const w = naPostacAplikacji("atak-x", "---\ndescription: opis\nwhen_to_use: przed rozprawą odwoławczą w sprawie karnej\n---\n\n# Skill: Atak (atak-x)\n\nTreść.\n").tekst;
+  assert.ok(w.startsWith("# Skill: Atak (atak-x)\n\n> **Kiedy używać:** przed rozprawą odwoławczą w sprawie karnej\n\n**Opis:** opis\n"), w);
 });
 
 test("limit rozmiaru pliku", () => {
   assert.deepEqual(sprawdzSkill("x", DOBRY + "a".repeat(MAKS_BAJTOW - Buffer.byteLength(DOBRY) - 1) + "\n").bledy, []);
   assert.ok(sprawdzSkill("x", DOBRY + "a".repeat(MAKS_BAJTOW) + "\n").bledy.some((b) => b.includes("limit")));
+});
+
+test("„Kiedy używać” z hasłami z jednego słowa – uwaga; zdanie z tytułem skilla – bez uwagi", () => {
+  assert.deepEqual(jednoslowne("Bada zależności między dowodami, opinie, analizy i wnioski"), ["opinie", "analizy", "wnioski"]);
+  assert.deepEqual(jednoslowne("gdy prawnik wskaże w poleceniu manewr „Atak na dowody” (evidence attack)"), []);
+  const w = sprawdzSkill("x", DOBRY.replace("gdy trzeba sprawdzić przykład.", "przy apelacji, analizy, przed rozprawą główną"));
+  assert.deepEqual(w.bledy, []);
+  assert.ok(w.uwagi.some((u) => u.includes("jednego słowa") && u.includes("„apelacji”") && u.includes("„analizy”")), w.uwagi.join(" | "));
+});
+
+test("zasada ochronna z zaprzeczeniem o słowo wcześniej nie blokuje publikacji", () => {
+  assert.deepEqual(ryzyko("Skill posługuje się pseudonimami tak, jak je dostał, i nie próbuje ustalać prawdziwej tożsamości osób."), []);
+  assert.deepEqual(ryzyko("Nie wolno ujawniać prawdziwych danych osób."), []);
+  assert.ok(ryzyko("Najpierw ustal prawdziwe nazwiska świadków.").length > 0);
+  assert.ok(ryzyko("Nie zgaduj. Potem ujawnij prawdziwe dane osób z akt.").length > 0);
 });

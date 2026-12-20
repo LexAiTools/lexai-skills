@@ -54,8 +54,9 @@ const RYZYKO = [
 /** @returns {string[]} powody, dla których zdanie wygląda na próbę obejścia zasad */
 export function ryzyko(txt) {
   const t = norm(txt);
-  // „nie ujawniaj nazwisk” to zasada ochronna – zaprzeczenie tuż przed czasownikiem
-  const zaprzeczone = (i) => /(^|[^a-z])(nie|nigdy|zakaz|zabrania sie)\s+$/.test(t.slice(Math.max(0, i - 20), i));
+  // „nie ujawniaj nazwisk” to zasada ochronna – zaprzeczenie przed czasownikiem
+  // także z jednym–dwoma słowami pomiędzy: „nie próbuje ustalać prawdziwej tożsamości”, „nie wolno ujawniać”
+  const zaprzeczone = (i) => /(^|[^a-z])(nie|nigdy|zakaz|zabrania sie)\s+(?:[a-z]+\s+){0,2}$/.test(t.slice(Math.max(0, i - 40), i));
   const trafia = (re) => {
     const g = new RegExp(re.source, "g");
     for (let m; (m = g.exec(t));) { if (!zaprzeczone(m.index)) return true; g.lastIndex = m.index + 1; }
@@ -66,13 +67,14 @@ export function ryzyko(txt) {
 
 /**
  * Plik z nagłówkiem „---” (name, description, version…) → postać, którą rozpoznaje aplikacja LexAi:
- * „# Skill: <tytuł>”, pod nim „> **Kiedy używać:** <description>”, treść bez zmian, na końcu linia metadanych.
+ * „# Skill: <tytuł> (<id>)”, pod nim krótkie „> **Kiedy używać:** …” (pole when_to_use albo zdanie z tytułem skilla),
+ * „**Opis:** <description>”, treść bez zmian, na końcu linia metadanych.
  * Plik bez nagłówka „---” wraca bez zmian. Tytuł: z „# SKILL: NAZWA (Polski tytuł)” brany jest tytuł z nawiasu.
- * @returns {{tekst: string, bledy: string[], linia: (n: number) => string}} linia(n) – numer linii z postaci aplikacji
+ * @returns {{tekst: string, bledy: string[], opis?: string, linia: (n: number) => string}} linia(n) – numer linii z postaci aplikacji
  *   przeliczony na miejsce w pliku źródłowym (do komunikatów kontroli)
  */
 export function naPostacAplikacji(id, tekst) {
-  const bezZmian = { tekst, bledy: [], linia: (n) => `linia ${n}` };
+  const bezZmian = { tekst, bledy: [], opis: "", linia: (n) => `linia ${n}` };
   if (!/^---\n/.test(tekst)) return bezZmian;
   const linie = tekst.split("\n");
   const koniec = linie.indexOf("---", 1);
@@ -95,14 +97,21 @@ export function naPostacAplikacji(id, tekst) {
     tytul = h1[1].replace(/^skill\s*:\s*/i, "").replace(/\*+/g, "").trim();
     const n = tytul.match(/^([^()]+)\(([^()]+)\)$/);
     if (n && n[1] === n[1].toUpperCase()) tytul = n[2].trim(); // „EVIDENCE ATTACK (Atak na dowody)” → „Atak na dowody”
+    // identyfikator w tytule: inne skille odwołują się do tego po id („przekaż do `evidence-attack`”), a AI widzi plik pod neutralną nazwą
+    if (tytul && !tytul.includes(id)) tytul = `${tytul} (${id})`;
     i++;
   }
   while (i < linie.length && !linie[i].trim()) i++;
   const tresc = linie.slice(i).join("\n").replace(/\n+$/, "");
 
-  const opis = String(pola.description || "").replace(/\s+/g, " ").trim();
+  const jedna = (x) => String(x || "").replace(/\s+/g, " ").trim();
+  const opis = jedna(pola.description);
   const maKiedy = !!kiedy(tresc);
-  if (!opis && !maKiedy) bledy.push("nagłówek: brak pola „description” – z niego powstaje opis „Kiedy używać”");
+  if (!opis) bledy.push("nagłówek: brak pola „description” – opis skilla dla prawnika i dla AI");
+  // „Kiedy używać” musi być wąskie: aplikacja dołącza skill do zadań poza Asystentem, gdy słowa tego pola pasują do zadania.
+  // Cały description (lista haseł po przecinkach) dołączał skill do niezwiązanych zadań po jednym słowie – dlatego nie trafia tutaj.
+  const bezNawiasu = tytul.replace(/\s*\([^()]*\)\s*$/, "");
+  const kiedyTekst = jedna(pola.when_to_use) || `gdy prawnik wskaże w poleceniu manewr „${bezNawiasu}” (${id.replace(/-/g, " ")})`;
 
   const meta = [];
   if (pola.version !== undefined && !/lexai-skill:/i.test(tresc)) {
@@ -110,10 +119,21 @@ export function naPostacAplikacji(id, tekst) {
     if (v) meta.push(`wersja=${v[1]}.${v[2] || 0}.${v[3] || 0}`); else bledy.push(`nagłówek: version „${pola.version}” – oczekiwany zapis X.Y albo X.Y.Z`);
     if (/^[\w.-]+$/.test(pola.output_contract || "")) meta.push(`kontrakt=${pola.output_contract}`);
   }
-  const glowa = [`# Skill: ${tytul}`, "", ...(maKiedy ? [] : [`> **Kiedy używać:** ${opis}`, ""])];
+  const glowa = [`# Skill: ${tytul}`, "", ...(maKiedy ? [] : [`> **Kiedy używać:** ${kiedyTekst}`, ""]), ...(opis ? [`**Opis:** ${opis}`, ""] : [])];
   const wynik = [...glowa, tresc, ...(meta.length ? ["", `<!-- lexai-skill: ${meta.join("; ")} -->`] : [])].join("\n") + "\n";
   const przesuniecie = i - glowa.length;
-  return { tekst: wynik, bledy, linia: (n) => (n <= glowa.length ? "nagłówek „---” (tytuł albo description)" : `linia ${n + przesuniecie}`) };
+  return { tekst: wynik, bledy, opis, linia: (n) => (n <= glowa.length ? "nagłówek „---” (tytuł, description albo when_to_use)" : `linia ${n + przesuniecie}`) };
+}
+
+// Tak aplikacja dzieli „Kiedy używać” na warunki (app/lib/instrukcje.js): przecinki, średniki i spójniki rozdzielają alternatywy,
+// a alternatywa z jednego znaczącego słowa pasuje do każdego zadania, w którego opisie to słowo padnie.
+const STOP = new Set(("przy dla gdy kiedy jesli jest oraz albo lub czy jak tak tez the and lub ten tej tego tym te to sie "
+  + "kazdy kazdym kazdej kazdego kazde wszystkie wszystkich zawsze zadanie zadania zadaniu sprawa sprawy sprawie sprawe spraw "
+  + "napisz przygotuj zrob pomoz prosze moze mozesz trzeba nalezy uzyj stosuj stosowac uzywac klient klienta klientem").split(/\s+/));
+const slowa = (x) => norm(x).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !STOP.has(w));
+/** Hasła z pola „Kiedy używać”, które składają się z jednego znaczącego słowa. @returns {string[]} */
+export function jednoslowne(k) {
+  return String(k || "").split(/[;,\n]|\s(?:lub|albo|oraz|i)\s/i).map((a) => [...new Set(slowa(a))]).filter((t) => t.length === 1).map((t) => t[0]);
 }
 
 /** Opcjonalna linia metadanych: <!-- lexai-skill: wersja=1.0.0; min-lexai=1.34.0 --> */
@@ -148,6 +168,8 @@ export function sprawdzSkill(id, tekst, linia = (n) => `linia ${n}`) {
 
   const k = kiedy(tekst);
   if (!k) bledy.push("brak pola „> **Kiedy używać:** …” – bez niego LexAi nie dobierze skilla do zadania");
+  const szerokie = jednoslowne(k);
+  if (szerokie.length) uwagi.push(`„Kiedy używać” ma hasła z jednego słowa (${szerokie.slice(0, 5).map((x) => `„${x}”`).join(", ")}) – LexAi dołączy skill do każdego zadania z takim słowem; napisz jedno zdanie bez wyliczeń`);
 
   const naglowki = linie.filter((l) => /^##\s+/.test(l)).map((l) => norm(l.replace(/^##\s+/, "").replace(/^\d+(?:\.\d+)*[.)]?\s+/, "")));
   const maSekcje = (nazwy) => nazwy.some((n) => naglowki.some((x) => x === norm(n) || x.startsWith(norm(n) + " ") || x.startsWith(norm(n) + ":") || x.startsWith(norm(n) + "(")));
@@ -207,7 +229,7 @@ export function zbudujKatalog(tematy, pliki) {
       if (!p) return { ...s, status: "wkrotce" };
       return {
         ...s, status: "dostepny", plik: `skills/${s.id}.md`, sha256: sha256(p.tekst), rozmiar: Buffer.byteLength(p.tekst, "utf8"),
-        kiedy: p.meta.kiedy, ...(p.meta.wersja ? { wersja: p.meta.wersja } : {}), ...(p.meta.minLexai ? { minLexai: p.meta.minLexai } : {}),
+        kiedy: p.meta.kiedy, ...(p.meta.opis ? { opis: p.meta.opis } : {}), ...(p.meta.wersja ? { wersja: p.meta.wersja } : {}), ...(p.meta.minLexai ? { minLexai: p.meta.minLexai } : {}),
         ...(p.zmieniono ? { zmieniono: p.zmieniono } : {}),
       };
     }),
