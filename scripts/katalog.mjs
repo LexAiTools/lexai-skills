@@ -33,8 +33,8 @@ for (const nazwa of existsSync(SKILLS) ? readdirSync(SKILLS).sort() : []) {
   if (!znane.has(id)) { bledy.push(`${gdzie}: brak tematu „${id}” w tematy.json – dopisz go tam albo popraw nazwę pliku`); continue; }
   const n = normalizuj(readFileSync(join(SKILLS, nazwa)));
   if (n.bledy.length) { bledy.push(...n.bledy.map((b) => `${gdzie}: ${b}`)); continue; }
-  // plik z nagłówkiem „---” (name, description…) jest publikowany w postaci, którą rozpoznaje aplikacja
-  const a = naPostacAplikacji(id, n.tekst);
+  // plik w formacie autora (nagłówek „---” albo sam tytuł „# SKILL: …”) jest publikowany w postaci, którą rozpoznaje aplikacja
+  const a = naPostacAplikacji(id, n.tekst, tematy.skille.find((s) => s.id === id));
   if (a.bledy.length) { bledy.push(...a.bledy.map((b) => `${gdzie}: ${b}`)); continue; }
   const w = sprawdzSkill(id, a.tekst, a.linia);
   bledy.push(...w.bledy.map((b) => `${gdzie}: ${b}`));

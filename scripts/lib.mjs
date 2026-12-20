@@ -7,8 +7,8 @@ export const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const MAKS_BAJTOW = 64_000;
 export const WERSJA_RE = /^\d+\.\d+\.\d+$/;
 // Sekcja może mieć jedną z podanych nazw; numer przed nazwą („## 7. Procedura (algorytm)”) nie przeszkadza.
-export const SEKCJE_WYMAGANE = [["Cel"], ["Procedura"], ["Wynik", "Kontrakt wyjściowy"]];
-export const SEKCJE_ZALECANE = [["Materiał wejściowy", "Wejście"], ["Ograniczenia", "Błędy zakazane"]];
+export const SEKCJE_WYMAGANE = [["Cel"], ["Procedura", "Algorytm postępowania", "Algorytm"], ["Wynik", "Kontrakt wyjściowy", "Format wyniku"]];
+export const SEKCJE_ZALECANE = [["Materiał wejściowy", "Wejście", "Dane wejściowe"], ["Ograniczenia", "Błędy zakazane", "Zakazy"]];
 
 const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
 const bezKomentarzy = (s) => String(s || "").replace(/<!--[\s\S]*?-->/g, "");
@@ -23,10 +23,13 @@ export function normalizuj(buf) {
 
 export const sha256 = (tekst) => createHash("sha256").update(Buffer.from(tekst, "utf8")).digest("hex");
 
+const KIEDY_W_LINII = /^\s*>?\s*\**\s*Kiedy (?:stosować|używać)\s*:?\s*\**\s*:?\s*(.+)$/im;
+/** Czy plik ma pole „Kiedy używać” zapisane w jednej linii (postać aplikacji), a nie jako sekcję z listą. */
+const kiedyWLinii = (txt) => KIEDY_W_LINII.test(bezKomentarzy(txt));
 /** Pole „Kiedy używać” – tak samo, jak czyta je aplikacja. */
 export function kiedy(txt) {
   const s = bezKomentarzy(txt);
-  const m = s.match(/^\s*>?\s*\**\s*Kiedy (?:stosować|używać)\s*:?\s*\**\s*:?\s*(.+)$/im);
+  const m = s.match(KIEDY_W_LINII);
   if (m) return m[1].replace(/\*+/g, "").trim();
   const h = s.match(/^\s*(?:#{1,6}\s*)?\**\s*Kiedy (?:stosować|używać)\s*:?\s*\**\s*:?\s*$/im);
   if (!h) return "";
@@ -69,18 +72,24 @@ export function ryzyko(txt) {
  * Plik z nagłówkiem „---” (name, description, version…) → postać, którą rozpoznaje aplikacja LexAi:
  * „# Skill: <tytuł> (<id>)”, pod nim krótkie „> **Kiedy używać:** …” (pole when_to_use albo zdanie z tytułem skilla),
  * „**Opis:** <description>”, treść bez zmian, na końcu linia metadanych.
- * Plik bez nagłówka „---” wraca bez zmian. Tytuł: z „# SKILL: NAZWA (Polski tytuł)” brany jest tytuł z nawiasu.
+ * Plik bez nagłówka „---”: gdy ma już pole „Kiedy używać” w jednej linii (postać aplikacji) – wraca bez zmian; inaczej dostaje
+ * ten sam tytuł i krótkie „Kiedy używać” (bez opisu – na stronie pokazuje się wtedy zadanie z tematy.json).
+ * Tytuł: z „# SKILL: NAZWA (Polski tytuł)” brany jest tytuł z nawiasu; gdy w pliku jest tylko nazwa wielkimi literami –
+ * pole nagłówka „title”, a bez niego tytuł tematu z tematy.json.
+ * @param {{tytul?: string}} [temat] pozycja skilla w tematy.json
  * @returns {{tekst: string, bledy: string[], opis?: string, linia: (n: number) => string}} linia(n) – numer linii z postaci aplikacji
  *   przeliczony na miejsce w pliku źródłowym (do komunikatów kontroli)
  */
-export function naPostacAplikacji(id, tekst) {
+export function naPostacAplikacji(id, tekst, temat = {}) {
   const bezZmian = { tekst, bledy: [], opis: "", linia: (n) => `linia ${n}` };
-  if (!/^---\n/.test(tekst)) return bezZmian;
+  const zNaglowkiem = /^---\n/.test(tekst);
+  if (!zNaglowkiem && kiedyWLinii(tekst)) return bezZmian;
   const linie = tekst.split("\n");
-  const koniec = linie.indexOf("---", 1);
-  if (koniec < 0) return { ...bezZmian, bledy: ["nagłówek „---” na początku pliku nie jest zamknięty drugą linią „---”"] };
+  const koniec = zNaglowkiem ? linie.indexOf("---", 1) : -1;
+  if (zNaglowkiem && koniec < 0) return { ...bezZmian, bledy: ["nagłówek „---” na początku pliku nie jest zamknięty drugą linią „---”"] };
   const bledy = [], pola = {};
-  for (const l of linie.slice(1, koniec)) {
+  const jedna = (x) => String(x || "").replace(/\s+/g, " ").trim();
+  for (const l of zNaglowkiem ? linie.slice(1, koniec) : []) {
     if (!l.trim()) continue;
     const m = l.match(/^([A-Za-z][\w-]*)\s*:\s*(.*)$/);
     if (!m) { bledy.push(`nagłówek: linia „${l.slice(0, 40)}” – oczekiwany zapis „pole: wartość” w jednej linii`); continue; }
@@ -92,11 +101,15 @@ export function naPostacAplikacji(id, tekst) {
   while (i < linie.length && !linie[i].trim()) i++;
   const h1 = (linie[i] || "").match(/^#\s+(.+)$/);
   let tytul = "";
+  if (!h1 && !zNaglowkiem) return bezZmian; // brak tytułu zgłosi kontrola pliku
   if (!h1) bledy.push("pod nagłówkiem „---” musi być tytuł: „# SKILL: NAZWA (Polski tytuł)” albo „# Skill: <tytuł>”");
   else {
     tytul = h1[1].replace(/^skill\s*:\s*/i, "").replace(/\*+/g, "").trim();
     const n = tytul.match(/^([^()]+)\(([^()]+)\)$/);
     if (n && n[1] === n[1].toUpperCase()) tytul = n[2].trim(); // „EVIDENCE ATTACK (Atak na dowody)” → „Atak na dowody”
+    // sama nazwa wielkimi literami („PROCEDURAL ATTACK”, „… (PODSTAWY ODWOŁAWCZE)”) albo dopisek małą literą („(strona podmiotowa)”)
+    // to nie tytuł dla prawnika – wtedy pole „title” z nagłówka (bez dopisku w nawiasie) albo tytuł tematu
+    if (!(/^\p{Lu}/u.test(tytul) && /\p{Ll}/u.test(tytul))) tytul = jedna(pola.title).replace(/\s*\([^()]*\)\s*$/, "") || jedna(temat.tytul) || tytul;
     // identyfikator w tytule: inne skille odwołują się do tego po id („przekaż do `evidence-attack`”), a AI widzi plik pod neutralną nazwą
     if (tytul && !tytul.includes(id)) tytul = `${tytul} (${id})`;
     i++;
@@ -104,10 +117,10 @@ export function naPostacAplikacji(id, tekst) {
   while (i < linie.length && !linie[i].trim()) i++;
   const tresc = linie.slice(i).join("\n").replace(/\n+$/, "");
 
-  const jedna = (x) => String(x || "").replace(/\s+/g, " ").trim();
   const opis = jedna(pola.description);
-  const maKiedy = !!kiedy(tresc);
-  if (!opis) bledy.push("nagłówek: brak pola „description” – opis skilla dla prawnika i dla AI");
+  // sekcja „## Kiedy używać” z listą zostaje w treści, ale pola dla aplikacji nie zastępuje: lista haseł dołączałaby skill do obcych zadań
+  const maKiedy = kiedyWLinii(tresc);
+  if (zNaglowkiem && !opis) bledy.push("nagłówek: brak pola „description” – opis skilla dla prawnika i dla AI");
   // „Kiedy używać” musi być wąskie: aplikacja dołącza skill do zadań poza Asystentem, gdy słowa tego pola pasują do zadania.
   // Cały description (lista haseł po przecinkach) dołączał skill do niezwiązanych zadań po jednym słowie – dlatego nie trafia tutaj.
   const bezNawiasu = tytul.replace(/\s*\([^()]*\)\s*$/, "");
