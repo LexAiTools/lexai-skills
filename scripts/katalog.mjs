@@ -39,7 +39,7 @@ for (const nazwa of existsSync(SKILLS) ? readdirSync(SKILLS).sort() : []) {
   const w = sprawdzSkill(id, a.tekst, a.linia);
   bledy.push(...w.bledy.map((b) => `${gdzie}: ${b}`));
   uwagi.push(...w.uwagi.map((u) => `${gdzie}: ${u}`));
-  if (!w.bledy.length) pliki.set(id, { tekst: a.tekst, meta: w.meta, zmieniono: zmieniono(gdzie) });
+  if (!w.bledy.length) pliki.set(id, { tekst: a.tekst, meta: { ...w.meta, ...(a.opis ? { opis: a.opis } : {}) }, zmieniono: zmieniono(gdzie) });
 }
 
 for (const u of uwagi) console.warn(`! ${u}`);
