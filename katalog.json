@@ -227,7 +227,14 @@
       "nazwa": "Witness Profile",
       "grupa": "C",
       "zadanie": "Analiza wiedzy, interesów i wiarygodności świadka.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/witness-profile.md",
+      "sha256": "32ac1307d2f8ff23bbff75ab6b939e446bfd273e6bfdaee57db33891bf83f0ea",
+      "rozmiar": 42442,
+      "kiedy": "gdy prawnik wskaże w poleceniu manewr „Profil świadka” (witness profile)",
+      "opis": "Buduje profil świadka (także pokrzywdzonego, współoskarżonego, funkcjonariusza) na trzech filarach - WIEDZA (skąd i w jakich warunkach wie to, co twierdzi), INTERES (co zyskuje lub traci zależnie od treści zeznań i kiedy ten interes powstał), STAŁOŚĆ (jak zmieniały się jego relacje i co wydarzyło się między wersjami). Ocenia każde twierdzenie osobno, nie świadka \"w całości\", konfrontuje je z grafem sprawy i dowodami zewnętrznymi, wyłapuje część korzystną dla obrony i przygotowuje plan przesłuchania. Działa w trybach ATAK (świadek przeciwnika), AUDYT (własny świadek przed powołaniem) i PRZESŁUCHANIE (przygotowanie do konkretnej czynności). Użyj, gdy użytkownik prosi o \"profil świadka\", \"witness profile\", \"co wie ten świadek\", \"jaki ma interes\", \"czy zmieniał zeznania\", \"przygotuj przesłuchanie świadka\", \"ocena zeznań świadka\", \"analiza świadka z art. 60 kk\".",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-20"
     },
     {
       "id": "testimony-crosscheck",
@@ -235,7 +242,13 @@
       "nazwa": "Testimony Crosscheck",
       "grupa": "C",
       "zadanie": "Porównywanie wszystkich wypowiedzi świadka.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/testimony-crosscheck.md",
+      "sha256": "12491086dd14523aa1cf7efeadcf826f445cfead5c0a491cfb0b228450408e74",
+      "rozmiar": 11154,
+      "kiedy": "gdy prawnik wskaże w poleceniu manewr „Porównanie zeznań” (testimony crosscheck)",
+      "opis": "Porównuje wszystkie wypowiedzi jednego świadka (policja, prokuratura, sąd, konfrontacja, pisma, notatki urzędowe) twierdzenie po twierdzeniu, klasyfikuje każdą rozbieżność i ocenia jej wartość procesową dla obrony.",
+      "zmieniono": "2026-12-20"
     },
     {
       "id": "cross-examination",
@@ -243,7 +256,14 @@
       "nazwa": "Cross-Examination",
       "grupa": "C",
       "zadanie": "Budowanie drzewa pytań i możliwych odpowiedzi.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/cross-examination.md",
+      "sha256": "12a34192615d9ac5bf7dbfe55d313248c1b6f5d8288610218037fee777eb4774",
+      "rozmiar": 16778,
+      "kiedy": "gdy prawnik wskaże w poleceniu manewr „Plan przesłuchania” (cross examination)",
+      "opis": "Buduje drzewo pytań i przewidywanych odpowiedzi do przesłuchania świadka, pokrzywdzonego, oskarżonego lub biegłego na podstawie akt sprawy. Używaj przed rozprawą lub czynnością, gdy trzeba zaplanować pytania, ścieżki odpowiedzi i manewry awaryjne.",
+      "wersja": "1.0.0",
+      "zmieniono": "2026-12-20"
     },
     {
       "id": "witness-confrontation",
@@ -251,7 +271,13 @@
       "nazwa": "Witness Confrontation",
       "grupa": "C",
       "zadanie": "Przygotowanie konfrontacji ze sprzecznościami.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/witness-confrontation.md",
+      "sha256": "27a1fe5e2ac8af4e8836544c971247e91175c7330b2b226e430f3d728135d5ba",
+      "rozmiar": 14482,
+      "kiedy": "gdy prawnik wskaże w poleceniu manewr „Konfrontacja świadka” (witness confrontation)",
+      "opis": "Przygotowanie konfrontacji świadka ze sprzecznościami (wewnętrznymi i zewnętrznymi) – od rejestru wypowiedzi, przez klasyfikację sprzeczności i test ryzyka, po gotowy plan pytań i rekomendowany manewr procesowy.",
+      "zmieniono": "2026-12-20"
     },
     {
       "id": "knowledge-boundary",
@@ -259,7 +285,12 @@
       "nazwa": "Knowledge Boundary",
       "grupa": "C",
       "zadanie": "Ustalenie, co świadek wie osobiście, a co zna z relacji innych.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/knowledge-boundary.md",
+      "sha256": "11faab829026e15b2672ecfa507a22b3a39f19c169362da3a6ae8617662a167a",
+      "rozmiar": 15988,
+      "kiedy": "gdy prawnik wskaże w poleceniu manewr „Granice wiedzy świadka” (knowledge boundary)",
+      "zmieniono": "2026-12-20"
     },
     {
       "id": "element-breakdown",
@@ -267,7 +298,13 @@
       "nazwa": "Element Breakdown",
       "grupa": "D",
       "zadanie": "Rozkład znamion przestępstwa i przypisanych zachowań.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/element-breakdown.md",
+      "sha256": "4d884d9ee71c89aca852644217284c22119853a3c6891871a50e35a693e69d1e",
+      "rozmiar": 9906,
+      "kiedy": "gdy prawnik wskaże w poleceniu manewr „Rozkład znamion” (element breakdown)",
+      "opis": "Rozkład znamion przestępstwa na elementy składowe i przypisanie do każdego z nich konkretnych zachowań, dowodów i relacji z grafu; wskazuje znamiona nieudowodnione, wnioskowane lub sprzeczne.",
+      "zmieniono": "2026-12-20"
     },
     {
       "id": "mens-rea-attack",
@@ -275,7 +312,13 @@
       "nazwa": "Mens Rea Attack",
       "grupa": "D",
       "zadanie": "Analiza świadomości, zamiaru i innych elementów strony podmiotowej.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/mens-rea-attack.md",
+      "sha256": "9b91e4ceaa71c9592fb90299cde850336f51f7e0ee9d33bb5ee9bf5afec84275",
+      "rozmiar": 22908,
+      "kiedy": "gdy prawnik wskaże w poleceniu manewr „Strona podmiotowa” (mens rea attack)",
+      "opis": "Atak na stronę podmiotową zarzutu - świadomość, wiedzę, zamiar (bezpośredni, ewentualny, kierunkowy), lekkomyślność i niedbalstwo. Weryfikuje, czy wiedza i wola oskarżonego są udokumentowane źródłowo, czy tylko wywnioskowane, i buduje linię obrony kwestionującą umyślność lub jej formę.",
+      "zmieniono": "2026-12-20"
     },
     {
       "id": "individual-liability",
@@ -283,7 +326,12 @@
       "nazwa": "Individual Liability",
       "grupa": "D",
       "zadanie": "Indywidualizacja odpowiedzialności każdego oskarżonego.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/individual-liability.md",
+      "sha256": "5e19485d19f4cdb1e6c28dbba1e25b068210cf90169a57bbf6d545a7ca6a125b",
+      "rozmiar": 13525,
+      "kiedy": "gdy prawnik wskaże w poleceniu manewr „Indywidualizacja odpowiedzialności” (individual liability)",
+      "zmieniono": "2026-12-20"
     },
     {
       "id": "procedural-attack",
@@ -291,7 +339,13 @@
       "nazwa": "Procedural Attack",
       "grupa": "D",
       "zadanie": "Wykrywanie uchybień procesowych.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/procedural-attack.md",
+      "sha256": "f711fe849754f4c7eeb3310aab2e005539c2d7f00f59033fd1cf17a65f638aea",
+      "rozmiar": 35740,
+      "kiedy": "gdy prawnik wskaże w poleceniu manewr „Uchybienia procesowe” (procedural attack)",
+      "opis": "Wykrywanie uchybień procesowych w aktach sprawy karnej - bada czynności organów (zarzuty, pouczenia, zatrzymanie, przeszukanie, przesłuchania, opinie, doręczenia, terminy, rozprawa, orzeczenie), ocenia skutek uchybienia dla dowodów i zarzutów oraz proponuje manewr procesowy obrony.",
+      "zmieniono": "2026-12-20"
     },
     {
       "id": "qualification-challenge",
@@ -299,7 +353,13 @@
       "nazwa": "Qualification Challenge",
       "grupa": "D",
       "zadanie": "Weryfikacja kwalifikacji prawnej czynu.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/qualification-challenge.md",
+      "sha256": "811a501c003cc345ee27a6db778269b63272fad0997fa174f45de210748742bc",
+      "rozmiar": 13430,
+      "kiedy": "gdy prawnik wskaże w poleceniu manewr „Kwalifikacja prawna” (qualification challenge)",
+      "opis": "Weryfikacja kwalifikacji prawnej czynu - rozkłada zarzut na znamiona, dla każdego znamienia sprawdza pokrycie dowodowe i klasyfikuje relacje (direct / inferred / contradictory / missing / unverified), a następnie buduje alternatywną lub łagodniejszą kwalifikację i rekomenduje manewr procesowy obrońcy.",
+      "zmieniono": "2026-12-20"
     },
     {
       "id": "appeal-opportunities",
@@ -307,7 +367,13 @@
       "nazwa": "Appeal Opportunities",
       "grupa": "D",
       "zadanie": "Poszukiwanie podstaw i argumentów odwoławczych.",
-      "status": "wkrotce"
+      "status": "dostepny",
+      "plik": "skills/appeal-opportunities.md",
+      "sha256": "6195088f26a6f051a7216fbe461b577b2084f6d2ab9b19f99a174b0100abc6d3",
+      "rozmiar": 19720,
+      "kiedy": "gdy prawnik wskaże w poleceniu manewr „Podstawy odwoławcze” (appeal opportunities)",
+      "opis": "Poszukiwanie podstaw i argumentów odwoławczych w sprawie karnej. Systematycznie przeszukuje akta, wyrok i uzasadnienie pod kątem uchybień nadających się na apelację, zażalenie, kasację lub wniosek o wznowienie postępowania, a każdą znalezioną podstawę ocenia pod względem dowodowym, prawnym i procesowym.",
+      "zmieniono": "2026-12-20"
     }
   ]
 }
