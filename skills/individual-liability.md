@@ -1,3 +1,8 @@
+---
+name: individual-liability
+description: Rozdziela odpowiedzialność karną każdego oskarżonego od odpowiedzialności pozostałych - zarzut zbiorowy rozkłada na odrębne zarzuty wobec poszczególnych osób co do osobistego zachowania, formy zjawiskowej, strony podmiotowej i okoliczności osobistych. Dla każdego dowodu ustala, do kogo konkretnie się odnosi i czy przypisanie go danej osobie jest udokumentowane, czy tylko wywnioskowane.
+---
+
 # SKILL: INDIVIDUAL LIABILITY (INDYWIDUALIZACJA ODPOWIEDZIALNOŚCI)
 
 ## 1. Cel

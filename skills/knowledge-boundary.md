@@ -1,3 +1,8 @@
+---
+name: knowledge-boundary
+description: Ustala, co świadek wie osobiście (z własnej percepcji), a co zna z relacji innych osób, z dokumentów, z domysłu lub z wiedzy nabytej po zdarzeniu. Dla każdego twierdzenia wyznacza granicę wiedzy świadka, wskazuje, gdzie świadek ją przekracza, i jak obrona może to wykorzystać (ograniczenie wartości dowodowej, pytania na rozprawie, wniosek dowodowy). Nie ocenia, czy świadek mówi prawdę, tylko skąd mógł to wiedzieć.
+---
+
 # SKILL: KNOWLEDGE BOUNDARY (GRANICE WIEDZY ŚWIADKA)
 
 ## Cel
