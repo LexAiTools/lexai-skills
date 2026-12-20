@@ -116,15 +116,23 @@ Przy publikacji katalog sam zamienia go na postać dla aplikacji:
 
 Pole `name` musi być takie samo jak nazwa pliku.
 
+Gdy w tytule pliku jest tylko nazwa wielkimi literami (`# SKILL: PROCEDURAL ATTACK`), tytuł dla prawnika pochodzi z pola
+`title` w nagłówku, a bez niego – z `tematy.json`.
+
+Plik bez nagłówka `---` i bez pola `> **Kiedy używać:** …` w jednej linii (sam tytuł `# SKILL: …` i sekcje) też jest
+przyjmowany: dostaje ten sam tytuł i krótkie „Kiedy używać”. Nie ma wtedy opisu – karta na stronie pokazuje zadanie
+z `tematy.json`. Sekcja `## Kiedy używać` z listą zostaje w treści, ale pola dla aplikacji nie zastępuje.
+
 „Kiedy używać” ma być wąskie. LexAi sam dołącza skill do zadań poza Asystentem, gdy słowa tego pola pasują do zadania,
 a przecinki i spójniki dzielą pole na osobne hasła. Lista haseł po przecinkach („dowody, opinie, analizy”) dołączałaby
 skill do każdego zadania, w którym padnie jedno z tych słów.
 
 ### Co sprawdza kontrola
 
-- pierwsza linia `# Skill: <tytuł>` i pole `> **Kiedy używać:** …` (albo nagłówek `---` opisany wyżej),
-- sekcje `## Cel`, `## Procedura` i `## Wynik` albo `## Kontrakt wyjściowy`; zalecane także `## Materiał wejściowy`
-  albo `## Wejście` oraz `## Ograniczenia` albo `## Błędy zakazane`,
+- pierwsza linia `# Skill: <tytuł>` i pole `> **Kiedy używać:** …` (albo plik w formacie opisanym wyżej),
+- sekcje `## Cel`, `## Procedura` (albo `## Algorytm postępowania`) i `## Wynik` (albo `## Kontrakt wyjściowy`,
+  `## Format wyniku`); zalecane także `## Materiał wejściowy` (albo `## Wejście`, `## Dane wejściowe`) oraz
+  `## Ograniczenia` (albo `## Błędy zakazane`, `## Zakazy …`); numer przed nazwą sekcji nie przeszkadza,
 - „Kiedy używać” bez haseł z jednego słowa (uwaga, nie błąd),
 - brak zdań, które próbują znieść zasady LexAi, ujawnić dane chronione albo wysłać cokolwiek poza aplikację,
 - brak znaczników HTML i numerów wyglądających jak PESEL,
