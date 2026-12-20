@@ -1,6 +1,8 @@
-# Skill: Odwrócenie dowodów
+# Skill: Odwrócenie dowodów (evidence-reversal)
 
-> **Kiedy używać:** Wykorzystuje dowody oskarżenia (lub strony przeciwnej) na korzyść obrony - czyta każdy dowód w całości, rozbija go na zdania atomowe, wykrywa fragmenty pominięte przez przeciwnika, testuje ten sam fakt wobec hipotezy oskarżenia i hipotezy obrony, liczy koszt przyjęcia dowodu i dobiera manewr procesowy. Użyj, gdy użytkownik prosi o "odwrócenie dowodów", "evidence reversal", "co w dowodach oskarżenia działa na naszą korzyść", "jak wykorzystać dowód X dla obrony", "co pominęła prokuratura".
+> **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Odwrócenie dowodów” (evidence reversal)
+
+**Opis:** Wykorzystuje dowody oskarżenia (lub strony przeciwnej) na korzyść obrony - czyta każdy dowód w całości, rozbija go na zdania atomowe, wykrywa fragmenty pominięte przez przeciwnika, testuje ten sam fakt wobec hipotezy oskarżenia i hipotezy obrony, liczy koszt przyjęcia dowodu i dobiera manewr procesowy. Użyj, gdy użytkownik prosi o "odwrócenie dowodów", "evidence reversal", "co w dowodach oskarżenia działa na naszą korzyść", "jak wykorzystać dowód X dla obrony", "co pominęła prokuratura".
 
 ## 1. Cel
 

@@ -1,6 +1,8 @@
-# Skill: Alternatywna wersja zdarzeń
+# Skill: Alternatywna wersja zdarzeń (alternative-narrative)
 
-> **Kiedy używać:** Buduje alternatywną wersję zdarzeń zgodną z całym materiałem sprawy - wyznacza fakty kotwiczne, które każda wersja musi wyjaśnić, rozkłada narrację przeciwnika na ogniwa i znajduje jej szwy (ogniwa Inferred, Missing, Unverified), generuje warianty alternatywne, testuje je macierzą pokrycia kotwic, bilansem założeń, testem falsyfikacji i zgodnością z linią obrony, a następnie wybiera tryb przedstawienia (pozytywny, hipotetyczny, częściowy) i plan dowodowy. Użyj, gdy użytkownik prosi o "alternatywną wersję zdarzeń", "alternative narrative", "wersję obrony", "jak to mogło przebiegać inaczej", "hipotezę alternatywną", "czy oskarżenie wykluczyło inną wersję".
+> **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Alternatywna wersja zdarzeń” (alternative narrative)
+
+**Opis:** Buduje alternatywną wersję zdarzeń zgodną z całym materiałem sprawy - wyznacza fakty kotwiczne, które każda wersja musi wyjaśnić, rozkłada narrację przeciwnika na ogniwa i znajduje jej szwy (ogniwa Inferred, Missing, Unverified), generuje warianty alternatywne, testuje je macierzą pokrycia kotwic, bilansem założeń, testem falsyfikacji i zgodnością z linią obrony, a następnie wybiera tryb przedstawienia (pozytywny, hipotetyczny, częściowy) i plan dowodowy. Użyj, gdy użytkownik prosi o "alternatywną wersję zdarzeń", "alternative narrative", "wersję obrony", "jak to mogło przebiegać inaczej", "hipotezę alternatywną", "czy oskarżenie wykluczyło inną wersję".
 
 ## 1. Cel
 

@@ -1,6 +1,8 @@
-# Skill: Adwokat diabła
+# Skill: Adwokat diabła (devils-advocate)
 
-> **Kiedy używać:** Buduje najmocniejszą możliwą argumentację strony przeciwnej wobec własnej linii (obrony lub pełnomocnika) - przyjmuje rolę przeciwnika, mapuje znamiona lub przesłanki, które przeciwnik musi wykazać, składa jego najlepszą narrację z istniejącego materiału, testuje, które luki w jego sprawie da się naprawić, atakuje tezy i dowody własnej strony, szkicuje niekorzystne uzasadnienie wyroku i dobiera manewry wyprzedzające. Użyj, gdy użytkownik prosi o "adwokata diabła", "devil's advocate", "steelman przeciwnika", "jak by to zaatakowała prokuratura", "najmocniejsza wersja oskarżenia", "gdzie nasza linia jest najsłabsza", "red team naszej obrony".
+> **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Adwokat diabła” (devils advocate)
+
+**Opis:** Buduje najmocniejszą możliwą argumentację strony przeciwnej wobec własnej linii (obrony lub pełnomocnika) - przyjmuje rolę przeciwnika, mapuje znamiona lub przesłanki, które przeciwnik musi wykazać, składa jego najlepszą narrację z istniejącego materiału, testuje, które luki w jego sprawie da się naprawić, atakuje tezy i dowody własnej strony, szkicuje niekorzystne uzasadnienie wyroku i dobiera manewry wyprzedzające. Użyj, gdy użytkownik prosi o "adwokata diabła", "devil's advocate", "steelman przeciwnika", "jak by to zaatakowała prokuratura", "najmocniejsza wersja oskarżenia", "gdzie nasza linia jest najsłabsza", "red team naszej obrony".
 
 ## 1. Cel
 

@@ -1,6 +1,8 @@
-# Skill: Brakujące dowody
+# Skill: Brakujące dowody (missing-evidence)
 
-> **Kiedy używać:** Znajduje brakujące dowody i luki w łańcuchu dowodowym - buduje model śladów, które musiałyby istnieć, gdyby twierdzenie było prawdziwe, sprawdza ich obecność w aktach i grafie, klasyfikuje przyczynę braku, wykrywa przerwy w ciągłości łańcucha (czas, przechowanie, przyczynowość, znamiona) i rozstrzyga, czy lukę wykorzystać, czy wypełnić. Użyj, gdy użytkownik prosi o "brakujące dowody", "luki w materiale dowodowym", "missing evidence", "czego brakuje w aktach", "dziury w łańcuchu dowodowym", "co nie zostało udowodnione", "audyt kompletności dowodów".
+> **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Brakujące dowody” (missing evidence)
+
+**Opis:** Znajduje brakujące dowody i luki w łańcuchu dowodowym - buduje model śladów, które musiałyby istnieć, gdyby twierdzenie było prawdziwe, sprawdza ich obecność w aktach i grafie, klasyfikuje przyczynę braku, wykrywa przerwy w ciągłości łańcucha (czas, przechowanie, przyczynowość, znamiona) i rozstrzyga, czy lukę wykorzystać, czy wypełnić. Użyj, gdy użytkownik prosi o "brakujące dowody", "luki w materiale dowodowym", "missing evidence", "czego brakuje w aktach", "dziury w łańcuchu dowodowym", "co nie zostało udowodnione", "audyt kompletności dowodów".
 
 ## 1. Cel
 

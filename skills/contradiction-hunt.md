@@ -1,6 +1,8 @@
-# Skill: Polowanie na sprzeczności
+# Skill: Polowanie na sprzeczności (contradiction-hunt)
 
-> **Kiedy używać:** Wykrywa, weryfikuje i ocenia sprzeczności między dokumentami, świadkami, wyjaśnieniami, opiniami, danymi cyfrowymi i twierdzeniami stron, odsiewa sprzeczności pozorne i przekłada sprzeczności rzeczywiste na manewr procesowy. Użyj, gdy użytkownik prosi o "sprzeczności", "rozbieżności w zeznaniach", "contradiction hunt", "porównaj zeznania", "czy świadek zmieniał wersję", "co się nie zgadza w aktach".
+> **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Polowanie na sprzeczności” (contradiction hunt)
+
+**Opis:** Wykrywa, weryfikuje i ocenia sprzeczności między dokumentami, świadkami, wyjaśnieniami, opiniami, danymi cyfrowymi i twierdzeniami stron, odsiewa sprzeczności pozorne i przekłada sprzeczności rzeczywiste na manewr procesowy. Użyj, gdy użytkownik prosi o "sprzeczności", "rozbieżności w zeznaniach", "contradiction hunt", "porównaj zeznania", "czy świadek zmieniał wersję", "co się nie zgadza w aktach".
 
 ## 1. Cel
 

@@ -1,6 +1,8 @@
-# Skill: Skażenie dowodów
+# Skill: Skażenie dowodów (evidence-contamination)
 
-> **Kiedy używać:** Bada zależności między dowodami i wykrywa, czy błędne, nielegalne, sugestywne lub nieweryfikowane założenie z jednego dowodu przeniosło się na kolejne dowody, opinie, analizy i wnioski. Mierzy rzeczywistą niezależność dowodów, wykrywa pozorne potwierdzenia (wspólne źródło, potwierdzenie w kółko) i „pranie wniosków” (relacja Inferred, która z czasem zaczęła występować jako Direct). Użyj, gdy użytkownik prosi o „skażenie dowodów”, „evidence contamination”, „czy dowody są niezależne”, „owoce zatrutego drzewa”, „skąd biegły / świadek to wiedział”, „czy wszystko nie wynika z jednej notatki”.
+> **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Skażenie dowodów” (evidence contamination)
+
+**Opis:** Bada zależności między dowodami i wykrywa, czy błędne, nielegalne, sugestywne lub nieweryfikowane założenie z jednego dowodu przeniosło się na kolejne dowody, opinie, analizy i wnioski. Mierzy rzeczywistą niezależność dowodów, wykrywa pozorne potwierdzenia (wspólne źródło, potwierdzenie w kółko) i „pranie wniosków” (relacja Inferred, która z czasem zaczęła występować jako Direct). Użyj, gdy użytkownik prosi o „skażenie dowodów”, „evidence contamination”, „czy dowody są niezależne”, „owoce zatrutego drzewa”, „skąd biegły / świadek to wiedział”, „czy wszystko nie wynika z jednej notatki”.
 
 ## 1. Cel
 

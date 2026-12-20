@@ -1,6 +1,8 @@
-# Skill: Atak na dowody
+# Skill: Atak na dowody (evidence-attack)
 
-> **Kiedy używać:** Znajduje i ocenia słabości dowodów strony przeciwnej - pochodzenie, legalność, autentyczność, wiarygodność źródła, spójność, zakres dowodu wobec tezy oraz relacje w grafie sprawy, na których opiera się wnioskowanie przeciwnika. Użyj, gdy użytkownik prosi o "atak na dowody", "słabości dowodów", "evidence attack", "podważ dowód X", "co jest nie tak z dowodami oskarżenia/powoda".
+> **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Atak na dowody” (evidence attack)
+
+**Opis:** Znajduje i ocenia słabości dowodów strony przeciwnej - pochodzenie, legalność, autentyczność, wiarygodność źródła, spójność, zakres dowodu wobec tezy oraz relacje w grafie sprawy, na których opiera się wnioskowanie przeciwnika. Użyj, gdy użytkownik prosi o "atak na dowody", "słabości dowodów", "evidence attack", "podważ dowód X", "co jest nie tak z dowodami oskarżenia/powoda".
 
 ## 1. Cel
 

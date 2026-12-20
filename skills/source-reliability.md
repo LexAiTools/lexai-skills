@@ -1,6 +1,8 @@
-# Skill: Wiarygodność źródeł
+# Skill: Wiarygodność źródeł (source-reliability)
 
-> **Kiedy używać:** Bada wiarygodność źródeł informacji w sprawie - osobno ocenia rzetelność źródła i wiarygodność samej informacji, odtwarza łańcuch pochodzenia każdej informacji do źródła pierwotnego, wykrywa pozorne potwierdzenia (kilka dowodów z jednego źródła), skażenie relacji i zależności między źródłami. Działa w trybie ATAK (źródła przeciwnika) i AUDYT (własne źródła przed ich powołaniem). Użyj, gdy użytkownik prosi o „wiarygodność źródeł", „source reliability", „czy temu świadkowi/dokumentowi można wierzyć", „skąd ta informacja pochodzi", „czy te dowody są niezależne", „ocena pomówienia", „ocena informatora / notatki / świadka ze słyszenia".
+> **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Wiarygodność źródeł” (source reliability)
+
+**Opis:** Bada wiarygodność źródeł informacji w sprawie - osobno ocenia rzetelność źródła i wiarygodność samej informacji, odtwarza łańcuch pochodzenia każdej informacji do źródła pierwotnego, wykrywa pozorne potwierdzenia (kilka dowodów z jednego źródła), skażenie relacji i zależności między źródłami. Działa w trybie ATAK (źródła przeciwnika) i AUDYT (własne źródła przed ich powołaniem). Użyj, gdy użytkownik prosi o „wiarygodność źródeł", „source reliability", „czy temu świadkowi/dokumentowi można wierzyć", „skąd ta informacja pochodzi", „czy te dowody są niezależne", „ocena pomówienia", „ocena informatora / notatki / świadka ze słyszenia".
 
 ## 1. Cel
 

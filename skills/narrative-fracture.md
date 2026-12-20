@@ -1,6 +1,8 @@
-# Skill: Rozbicie narracji
+# Skill: Rozbicie narracji (narrative-fracture)
 
-> **Kiedy używać:** Rozbija spójną narrację oskarżenia (lub pozwu, uzasadnienia wyroku) na pojedyncze ogniwa, sprawdza, które z nich mają oparcie w dowodach, a które trzyma tylko spoiwo narracyjne, wskazuje ogniwa nośne bez pokrycia i buduje narrację alternatywną zgodną z tym samym szkieletem dowodowym. Użyj, gdy użytkownik prosi o "rozbicie narracji", "narrative fracture", "rozłóż akt oskarżenia na elementy", "co w tej historii jest udowodnione, a co dopowiedziane", "gdzie prokurator łata luki", "proces poszlakowy", "czy łańcuch poszlak się trzyma".
+> **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Rozbicie narracji” (narrative fracture)
+
+**Opis:** Rozbija spójną narrację oskarżenia (lub pozwu, uzasadnienia wyroku) na pojedyncze ogniwa, sprawdza, które z nich mają oparcie w dowodach, a które trzyma tylko spoiwo narracyjne, wskazuje ogniwa nośne bez pokrycia i buduje narrację alternatywną zgodną z tym samym szkieletem dowodowym. Użyj, gdy użytkownik prosi o "rozbicie narracji", "narrative fracture", "rozłóż akt oskarżenia na elementy", "co w tej historii jest udowodnione, a co dopowiedziane", "gdzie prokurator łata luki", "proces poszlakowy", "czy łańcuch poszlak się trzyma".
 
 ## 1. Cel
 

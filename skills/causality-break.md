@@ -1,6 +1,8 @@
-# Skill: Przerwanie łańcucha przyczynowego
+# Skill: Przerwanie łańcucha przyczynowego (causality-break)
 
-> **Kiedy używać:** Wykrywa błędy w przypisywaniu przyczynowości - rozkłada twierdzenie „X spowodował Y" na łańcuch przyczynowy w grafie, testuje każde ogniwo (kolejność czasowa, warunek konieczny, mechanizm, przyczyny alternatywne, zdarzenia przerywające, adekwatność, zakres normy, zachowanie alternatywne zgodne z prawem) i wskazuje najsłabsze ogniwo jako cel manewru procesowego. Użyj, gdy użytkownik prosi o „związek przyczynowy", „causality break", „czy to on spowodował szkodę", „przerwanie łańcucha przyczynowego", „inne przyczyny skutku", „biegły przyjął związek przyczynowy", „post hoc", „korelacja a przyczynowość".
+> **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Przerwanie łańcucha przyczynowego” (causality break)
+
+**Opis:** Wykrywa błędy w przypisywaniu przyczynowości - rozkłada twierdzenie „X spowodował Y" na łańcuch przyczynowy w grafie, testuje każde ogniwo (kolejność czasowa, warunek konieczny, mechanizm, przyczyny alternatywne, zdarzenia przerywające, adekwatność, zakres normy, zachowanie alternatywne zgodne z prawem) i wskazuje najsłabsze ogniwo jako cel manewru procesowego. Użyj, gdy użytkownik prosi o „związek przyczynowy", „causality break", „czy to on spowodował szkodę", „przerwanie łańcucha przyczynowego", „inne przyczyny skutku", „biegły przyjął związek przyczynowy", „post hoc", „korelacja a przyczynowość".
 
 ## 1. Cel
 

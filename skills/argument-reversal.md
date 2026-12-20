@@ -1,6 +1,8 @@
-# Skill: Odwrócenie argumentacji
+# Skill: Odwrócenie argumentacji (argument-reversal)
 
-> **Kiedy używać:** Odwraca argumentację strony przeciwnej - rekonstruuje każde twierdzenie przeciwnika jako łańcuch przesłanek, reguł wnioskowania i dowodów, mapuje go na graf sprawy, znajduje najsłabsze ogniwo (relacje Inferred, ukryte przesłanki, brakujące ogniwa), buduje konkurencyjną interpretację tych samych faktów, testuje ją kontrargumentem i ocenia wartość procesową. Użyj, gdy użytkownik prosi o "odwrócenie argumentacji", "argument reversal", "jak odwrócić tezę oskarżenia", "co w rozumowaniu prokuratora działa na naszą korzyść", "rozbij argumentację przeciwnika", "alternatywna wersja zdarzeń".
+> **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Odwrócenie argumentacji” (argument reversal)
+
+**Opis:** Odwraca argumentację strony przeciwnej - rekonstruuje każde twierdzenie przeciwnika jako łańcuch przesłanek, reguł wnioskowania i dowodów, mapuje go na graf sprawy, znajduje najsłabsze ogniwo (relacje Inferred, ukryte przesłanki, brakujące ogniwa), buduje konkurencyjną interpretację tych samych faktów, testuje ją kontrargumentem i ocenia wartość procesową. Użyj, gdy użytkownik prosi o "odwrócenie argumentacji", "argument reversal", "jak odwrócić tezę oskarżenia", "co w rozumowaniu prokuratora działa na naszą korzyść", "rozbij argumentację przeciwnika", "alternatywna wersja zdarzeń".
 
 ## 1. Cel
 

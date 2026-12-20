@@ -1,6 +1,8 @@
-# Skill: Ujawnianie założeń
+# Skill: Ujawnianie założeń (assumption-exposure)
 
-> **Kiedy używać:** Ujawnia założenia przedstawiane jako fakty w twierdzeniach przeciwnika, opiniach biegłych, notatkach i uzasadnieniach - rekonstruuje łańcuch wnioskowania, odsłania przesłanki ukryte, śledzi ich pochodzenie i „awans" w kolejnych dokumentach, ocenia, które założenia są nośne, i przekłada je na żądanie dowodu albo zarzut. Użyj, gdy użytkownik prosi o „ujawnienie założeń", „assumption exposure", „co tu jest przyjęte bez dowodu", „na czym opiera się ten wniosek", „musiał wiedzieć - skąd to wiadomo", „rozbierz akt oskarżenia na przesłanki", „sprawdź uzasadnienie pod kątem domniemań".
+> **Kiedy używać:** gdy prawnik wskaże w poleceniu manewr „Ujawnianie założeń” (assumption exposure)
+
+**Opis:** Ujawnia założenia przedstawiane jako fakty w twierdzeniach przeciwnika, opiniach biegłych, notatkach i uzasadnieniach - rekonstruuje łańcuch wnioskowania, odsłania przesłanki ukryte, śledzi ich pochodzenie i „awans" w kolejnych dokumentach, ocenia, które założenia są nośne, i przekłada je na żądanie dowodu albo zarzut. Użyj, gdy użytkownik prosi o „ujawnienie założeń", „assumption exposure", „co tu jest przyjęte bez dowodu", „na czym opiera się ten wniosek", „musiał wiedzieć - skąd to wiadomo", „rozbierz akt oskarżenia na przesłanki", „sprawdź uzasadnienie pod kątem domniemań".
 
 ## 1. Cel
 
